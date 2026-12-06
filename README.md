@@ -38,6 +38,7 @@
 | 工学計算（寸法・機構・色） | 三角形計算機 | https://kotaooka.github.io/triangle-calc/ | [triangle-calc](https://github.com/kotaooka/triangle-calc) |
 | 工学計算（寸法・機構・色） | トグルクランプ締圧力計算機 | https://kotaooka.github.io/clamp-calc/ | [clamp-calc](https://github.com/kotaooka/clamp-calc) |
 | 工学計算（寸法・機構・色） | 色差計算機 | https://kotaooka.github.io/deltae-calc/ | [deltae-calc](https://github.com/kotaooka/deltae-calc) |
+| 図で学ぶ | データム自由度ビューア | https://kotaooka.github.io/datum-dof/ | [datum-dof](https://github.com/kotaooka/datum-dof) |
 | 問題集 | QC2級ドリル | https://kotaooka.github.io/qc2-drill/ | [qc2-drill](https://github.com/kotaooka/qc2-drill) |
 | 問題集 | 幾何公差ドリル | https://kotaooka.github.io/gdt-drill/ | [gdt-drill](https://github.com/kotaooka/gdt-drill) |
 <!-- tools:end -->
