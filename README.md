@@ -51,7 +51,6 @@ tools/make_og.py               og.png を作り直すスクリプト（ツール
 tools/make_readme.py           README のツール表を index.html の tools 配列から作り直すスクリプト
 .github/workflows/readme.yml   push 時に make_readme.py を実行し、表が変わればコミットする
 sitemap.xml                    検索エンジン向けのページ一覧（各ツールのページを含む）
-robots.txt                     サイト全体のクロール設定と sitemap.xml の場所
 googlede6a9549483e5636.html    Search Console の所有権確認ファイル（消さない）
 LICENSE                        MIT ライセンス
 ```
