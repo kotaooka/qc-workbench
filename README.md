@@ -1,6 +1,26 @@
-# QC Workbench
+<div align="center">
 
-品質管理の計算ツールと問題集の入口ページ。公開先は https://kotaooka.github.io/qc-workbench/ 。
+<h1>QC Workbench</h1>
+
+<p><b>品質管理の計算ツールと問題集の入口ページ。</b></p>
+
+<p>
+<a href="https://kotaooka.github.io/qc-workbench/"><b>サイトを開く</b></a> ·
+<a href="DESIGN.md"><b>見た目の規則（DESIGN.md）</b></a> ·
+<a href="#ツールを追加するとき"><b>ツールを追加するとき</b></a>
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/tools-12%20+%202%20drills-1d5c96?style=flat" alt="tools 12 + 2 drills">
+<img src="https://img.shields.io/badge/GitHub%20Pages-live-1d5c96?style=flat" alt="GitHub Pages live">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/kotaooka/qc-workbench?style=flat&color=1d5c96" alt="License"></a>
+</p>
+
+<p>
+<img src="og.png" width="720" alt="QC Workbench">
+</p>
+
+</div>
 
 <!-- このツール表は tools/make_readme.py が index.html から作る。手で直さない -->
 <!-- tools:start -->
