@@ -1,0 +1,3 @@
+# 0001 計算ツールの sw.js・tools/・テストの判定関数は各リポジトリに置いたままにする
+
+QC Workbench の計算ツール 12 個（clamp・cpk・deltae・doe・fit・gentol・logit・msa・sampling・stackup・torque・triangle）は、`sw.js`・`tools/make_og.py`・`tools/screenshots.py`・`tools/build.py` と、テストの判定関数（`close`・`same`・`ok` など）を、共通の置き場から配らずに各リポジトリに持つ。2026-12-06 に差分を比べたところ、違いの大半は各ツール固有の中身だった（`sw.js` はツール名・版番号・キャッシュするファイルの一覧、`make_og.py` は OG 画像の図、`screenshots.py` は撮る場面、`test.yml` は検算の手順）。各ツールは GitHub Pages で別々に公開してオフラインでも動かすため、共通にしても各リポジトリに写しを置くことになり、配るスクリプトと写しのずれを見る CI を足す手間に対して、減らせるのは骨組みの数十行だけになる。ほかに、骨組みを qc-workbench に集めて配り CI でずれを確かめる案と、ファイルはそのままでずれの検出だけを CI に入れる案を考えた。全ツールにそろえる変更（見た目・書体・文言の規則）は、これまでどおり `DESIGN.md` を先に直してから各ツールに反映する。car-loan-calc は QC Workbench に載っていないため、この判断の対象に入れない。
