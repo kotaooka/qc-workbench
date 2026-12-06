@@ -37,6 +37,7 @@
 | 工学計算（寸法・機構・色） | 普通公差計算機 | https://kotaooka.github.io/gentol-calc/ | [gentol-calc](https://github.com/kotaooka/gentol-calc) |
 | 工学計算（寸法・機構・色） | 三角形計算機 | https://kotaooka.github.io/triangle-calc/ | [triangle-calc](https://github.com/kotaooka/triangle-calc) |
 | 工学計算（寸法・機構・色） | トグルクランプ締圧力計算機 | https://kotaooka.github.io/clamp-calc/ | [clamp-calc](https://github.com/kotaooka/clamp-calc) |
+| 工学計算（寸法・機構・色） | 両面テープの反り許容計算 | https://kotaooka.github.io/tape-warp-calc/ | [tape-warp-calc](https://github.com/kotaooka/tape-warp-calc) |
 | 工学計算（寸法・機構・色） | 色差計算機 | https://kotaooka.github.io/deltae-calc/ | [deltae-calc](https://github.com/kotaooka/deltae-calc) |
 | 図で学ぶ | データム自由度ビューア | https://kotaooka.github.io/datum-dof/ | [datum-dof](https://github.com/kotaooka/datum-dof) |
 | 問題集 | QC2級ドリル | https://kotaooka.github.io/qc2-drill/ | [qc2-drill](https://github.com/kotaooka/qc2-drill) |
