@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>QC Workbench｜品質管理の計算ツールと問題集</title>
-<meta name="description" content="測定システム解析・工程能力・抜取検査・ロジスティック回帰・実験計画法のデータ解析と、公差積み上げ・はめあい・ねじ・普通公差・三角形・トグルクランプ・色差の工学計算、データムと6自由度の3D学習、QC検定2級・幾何公差の問題集。">
+<meta name="description" content="測定システム解析・工程能力・抜取検査・ロジスティック回帰・実験計画法のデータ解析と、公差積み上げ・はめあい・ねじ・普通公差・三角形・トグルクランプ・両面テープの反り許容・色差の工学計算、データムと6自由度の3D学習、QC検定2級・幾何公差の問題集。">
 <meta name="theme-color" content="#1d5c96" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11161b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="QC Workbench｜品質管理の計算ツールと問題集">
-<meta property="og:description" content="測定システム解析・工程能力・抜取検査・ロジスティック回帰・実験計画法のデータ解析と、公差積み上げ・はめあい・ねじ・普通公差・三角形・トグルクランプ・色差の工学計算、データムと6自由度の3D学習、QC検定2級・幾何公差の問題集。">
+<meta property="og:description" content="測定システム解析・工程能力・抜取検査・ロジスティック回帰・実験計画法のデータ解析と、公差積み上げ・はめあい・ねじ・普通公差・三角形・トグルクランプ・両面テープの反り許容・色差の工学計算、データムと6自由度の3D学習、QC検定2級・幾何公差の問題集。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kotaooka.github.io/qc-workbench/">
 <meta property="og:site_name" content="QC Workbench">
@@ -324,6 +324,14 @@ const tools = [
     repo: "https://github.com/kotaooka/clamp-calc"
   },
   {
+    section: "eng", fig: "tape",
+    name: "両面テープの反り許容計算",
+    desc: "3MのアクリルフォームテープGT7100で樹脂の平板2枚を貼るとき、反りの戻り力によるテープ端の応力・伸びと、圧着で隙間が閉じるかを判定し、貼れる反りの上限を計算。貼って離すまでを横から見た図で表示",
+    std: ["弾性床上の梁", "GT7100 TDS", "剥離エネルギー"],
+    open: "https://kotaooka.github.io/tape-warp-calc/",
+    repo: "https://github.com/kotaooka/tape-warp-calc"
+  },
+  {
     section: "eng", fig: "lab",
     name: "色差計算機",
     desc: "試料A → B → C … と色を引き継いだときの各段と累積の色差、ずれの向き、許容差の余裕を図示。2色の中間色も計算。5角度とフロップインデックスにも対応",
@@ -455,6 +463,13 @@ const figs = {
       <line x1="8" y1="74" x2="124" y2="74" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity=".7"/>
       <path d="${path(pts)}" fill="none" stroke="currentColor" stroke-width="1.5"/>
       ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>`).join("")}`;
+  },
+  tape() {
+    const arrow = x => `<path d="M${x} 45V53" stroke="currentColor" stroke-width="1.5"/><path d="M${x - 4} 48L${x} 43L${x + 4} 48" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+    return `<rect x="10" y="62" width="112" height="12" fill="var(--fig-weak)" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="14" y="57" width="104" height="5" fill="currentColor" fill-opacity=".45"/>
+      <path d="M10 30Q66 66 122 30L122 39Q66 75 10 39Z" fill="var(--fig-weak)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      ${arrow(20)}${arrow(112)}`;
   },
   clamp() {
     const A = [58, 62], B = [50, 44], C = [38, 54], D = [24, 66], S = [104, 62], Hd = [54, 8];
