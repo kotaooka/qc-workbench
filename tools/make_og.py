@@ -1,6 +1,9 @@
 import math, pathlib, sys
 from PIL import Image, ImageDraw, ImageFont
 
+EN = "--en" in sys.argv
+if EN:
+    sys.argv.remove("--en")
 REPO = pathlib.Path(__file__).resolve().parent.parent
 FONT_DIRS = [pathlib.Path(sys.argv[1])] if len(sys.argv) > 1 else [pathlib.Path("C:/Windows/Fonts"), pathlib.Path.home() / ".fonts"]
 FONT_FILES = {"Regular": ["BIZUDPGothic-Regular.ttf", "BIZ-UDGothicR.ttc"], "Bold": ["BIZUDPGothic-Bold.ttf", "BIZ-UDGothicB.ttc"]}
@@ -11,6 +14,15 @@ TOOLS = [
     ["公差積み上げ計算", "はめあい・ねじ公差計算機"],
     ["QC2級ドリル", "幾何公差ドリル"],
 ]
+OUT = "og.png"
+if EN:
+    OUT = "og-en.png"
+    SUBTITLE = ["Quality control and", "engineering calculators"]
+    TOOLS = [
+        ["Gauge R&R", "Cp / Cpk", "DOE"],
+        ["Tolerance stack-up", "Fits and threads"],
+        ["Thermal expansion", "Bolt torque"],
+    ]
 TOP, BOTTOM = (29, 92, 150), (26, 83, 136)
 K = 2
 MARGIN = 72
@@ -82,8 +94,8 @@ def main():
     im.paste(left, (lx, ly), left)
     im.paste(right, (rx, ry), right)
 
-    im.resize((1200, 630), Image.LANCZOS).save(REPO / "og.png", optimize=True)
-    print("og.png を書き出した")
+    im.resize((1200, 630), Image.LANCZOS).save(REPO / OUT, optimize=True)
+    print(f"{OUT} を書き出した")
 
 
 if __name__ == "__main__":
