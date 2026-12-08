@@ -53,7 +53,6 @@ og.png                         SNS 共有用の画像（1200×630）。tools/mak
 tools/make_og.py               og.png を作り直すスクリプト（ツール名の一覧はスクリプト内の TOOLS）
 tools/make_readme.py           README のツール表を index.html の tools 配列から作り直すスクリプト
 .github/workflows/readme.yml   push 時に make_readme.py を実行し、表が変わればコミットする
-sitemap.xml                    検索エンジン向けのページ一覧（各ツールのページを含む）
 googlede6a9549483e5636.html    Search Console の所有権確認ファイル（消さない）
 LICENSE                        MIT ライセンス
 ```
@@ -63,7 +62,7 @@ LICENSE                        MIT ライセンス
 新しいツールを公開したら、次の4か所を更新する。README のツール表は `index.html` から自動で作られるので、手で直さない。
 
 1. **このリポジトリの `index.html`**：`tools` 配列に1項目を足す（`section`・`fig`・`name`・`desc`・`std`・`open`・`repo`、Android 版があれば `android`）。`fig` は行の左に描く図の名前で、`figs` に同じ名前の関数（viewBox 132×88 の SVG を返す。色は `currentColor`）を足す。グループを増やすときは `groups` にも足す。
-2. **このリポジトリの `sitemap.xml`**：`<url>` を1つ足し、`lastmod` を公開日にする。
+2. **ルートのリポジトリ（[kotaooka/kotaooka.github.io](https://github.com/kotaooka/kotaooka.github.io)）の `pages.json`**：ページを1件足し、`lastmod` を公開日にして、`python tools/make_sitemap.py` で `sitemap.xml` を作り直す。サイトマップはルートの1か所にまとめている（Google は、ルートで所有者確認したサイトマップからでないと、別のフォルダのツールの URL を受け付けないため）。
 3. **ツール側の OGP**：`<head>` に description、canonical、`og:*`（`og:site_name` は `QC Workbench`）、`twitter:card` を入れ、1200×630 の `og.png` をツールの公開フォルダに置く。`og:image` は絶対 URL で書く。
 4. **ツール側の戻るリンク**：画面上部の見出しの前に `https://kotaooka.github.io/qc-workbench/` へのリンク（表示は「QC Workbench ›」）を置く。
 
@@ -71,7 +70,7 @@ LICENSE                        MIT ライセンス
 
 README のツール表は、`main` に push すると GitHub Actions（`.github/workflows/readme.yml`）が `python tools/make_readme.py` を実行し、変わっていればコミットする。手元で先に作り直してもよい（`python tools/make_readme.py`、確認だけなら `--check`）。表の並びは `groups` の順、区分の中は `tools` 配列の順。
 
-ツールの中身を大きく更新したときは、`sitemap.xml` の該当ページの `lastmod` も更新する。
+ツールの中身を大きく更新したときは、ルートのリポジトリの `pages.json` の該当ページの `lastmod` も更新する。
 
 ## og.png の作り直し
 
