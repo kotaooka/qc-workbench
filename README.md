@@ -7,7 +7,8 @@
 <p>
 <a href="https://kotaooka.github.io/qc-workbench/"><b>サイトを開く</b></a> ·
 <a href="DESIGN.md"><b>見た目の規則（DESIGN.md）</b></a> ·
-<a href="#ツールを追加するとき"><b>ツールを追加するとき</b></a>
+<a href="#ツールを追加するとき"><b>ツールを追加するとき</b></a> ·
+<a href="README.en.md" lang="en"><b>English</b></a>
 </p>
 
 <p>
@@ -49,9 +50,14 @@
 
 ```
 index.html                     入口ページ（ツール一覧は中の tools 配列）
+en/index.html                  英語版の入口ページ。tools/make-en.js が index.html と i18n/en.json から作る（手で直さない）
+i18n/en.json                   英語の訳（日本語の文 → 英語の文の辞書。規格の札など日本語でない文も、ここにあれば置き換える）
+tools/make-en.js               en/index.html を作る。--check で食い違いを確かめる（CI でも実行）
+README.en.md                   英語の README（ツール表は en/index.html から作る）
+og-en.png                      英語版の SNS 共有用の画像。tools/make_og.py --en で作る
 og.png                         SNS 共有用の画像（1200×630）。tools/make_og.py で作り直せる
 tools/make_og.py               og.png を作り直すスクリプト（ツール名の一覧はスクリプト内の TOOLS）
-tools/make_readme.py           README のツール表を index.html の tools 配列から作り直すスクリプト
+tools/make_readme.py           README.md と README.en.md のツール表を index.html・en/index.html の tools 配列から作り直すスクリプト
 .github/workflows/readme.yml   push 時に make_readme.py を実行し、表が変わればコミットする
 googlede6a9549483e5636.html    Search Console の所有権確認ファイル（消さない）
 LICENSE                        MIT ライセンス
@@ -59,12 +65,13 @@ LICENSE                        MIT ライセンス
 
 ## ツールを追加するとき
 
-新しいツールを公開したら、次の4か所を更新する。README のツール表は `index.html` から自動で作られるので、手で直さない。
+新しいツールを公開したら、次の5か所を更新する。README のツール表は `index.html` から自動で作られるので、手で直さない。
 
 1. **このリポジトリの `index.html`**：`tools` 配列に1項目を足す（`section`・`fig`・`name`・`desc`・`std`・`open`・`repo`、Android 版があれば `android`）。`fig` は行の左に描く図の名前で、`figs` に同じ名前の関数（viewBox 132×88 の SVG を返す。色は `currentColor`）を足す。グループを増やすときは `groups` にも足す。
 2. **ルートのリポジトリ（[kotaooka/kotaooka.github.io](https://github.com/kotaooka/kotaooka.github.io)）の `pages.json`**：ページを1件足し、`lastmod` を公開日にして、`python tools/make_sitemap.py` で `sitemap.xml` を作り直す。サイトマップはルートの1か所にまとめている（Google は、ルートで所有者確認したサイトマップからでないと、別のフォルダのツールの URL を受け付けないため）。
 3. **ツール側の OGP**：`<head>` に description、canonical、`og:*`（`og:site_name` は `QC Workbench`）、`twitter:card` を入れ、1200×630 の `og.png` をツールの公開フォルダに置く。`og:image` は絶対 URL で書く。
 4. **ツール側の戻るリンク**：画面上部の見出しの前に `https://kotaooka.github.io/qc-workbench/` へのリンク（表示は「QC Workbench ›」）を置く。
+5. **英語版**：`i18n/en.json` に、足した `name`・`desc`・`std` の訳を足して `node tools/make-en.js` を実行する（訳が無い文があると止まる）。ツールに英語版があれば `tools` の項目に `en: true` を書く（英語版のポータルからそのツールの `/en/` へリンクし、無ければ「Japanese only」と出す）。英語名と規格の書き方は `DESIGN.md` の 6 章
 
 ツール側のリポジトリには `LICENSE` を置く（MIT。GPL 系のライブラリを組み込むときはそのライセンスに合わせる。例：AGPL のライブラリを使うなら AGPL-3.0）。
 
@@ -74,7 +81,7 @@ README のツール表は、`main` に push すると GitHub Actions（`.github/
 
 ## og.png の作り直し
 
-`python tools/make_og.py [フォントのフォルダ]` で作り直す。ツールを追加したらスクリプト内の `TOOLS` と `SUBTITLE` も直す。
+`python tools/make_og.py [フォントのフォルダ]` で作り直す。ツールを追加したらスクリプト内の `TOOLS` と `SUBTITLE` も直す。英語版の og-en.png は `--en` を付ける。
 
 文字は画像に焼き込んでいるので、表示する側のフォントに左右されない。字体はサイトと同じ BIZ UDPゴシックを使う。Windows に付いている `BIZ-UDGothicR.ttc`・`BIZ-UDGothicB.ttc` か、Google Fonts の `BIZUDPGothic-Regular.ttf`・`-Bold.ttf` を読む（フォルダを省略すると `C:\Windows\Fonts` と `~/.fonts` を探す）。
 

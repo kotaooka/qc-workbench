@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://kotaooka.github.io/qc-workbench/">
 <meta property="og:site_name" content="QC Workbench">
 <meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <!-- SNS共有用の画像。URLは絶対パスで書く（相対パスだと読めないSNSがある） -->
 <meta property="og:image" content="https://kotaooka.github.io/qc-workbench/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +21,12 @@
 <meta property="og:image:alt" content="QC Workbench：品質管理の計算ツールと、QC検定・幾何公差の問題集。測定システム解析・工程能力解析・実験計画法・公差積み上げ計算・はめあい・ねじ公差計算機・QC2級ドリル・幾何公差ドリル">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kotaooka.github.io/qc-workbench/">
+<link rel="alternate" hreflang="ja" href="https://kotaooka.github.io/qc-workbench/">
+<link rel="alternate" hreflang="en" href="https://kotaooka.github.io/qc-workbench/en/">
+<link rel="alternate" hreflang="x-default" href="https://kotaooka.github.io/qc-workbench/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": "QC Workbench", "description": "測定システム解析・工程能力・抜取検査・ロジスティック回帰・実験計画法のデータ解析と、公差積み上げ・はめあい・ねじ・熱膨張・普通公差・三角形・トグルクランプ・両面テープの反り許容・色差の工学計算、データムと6自由度の3D学習、QC検定2級・幾何公差の問題集。", "url": "https://kotaooka.github.io/qc-workbench/", "inLanguage": "ja"}
+</script>
 <!-- ファビコン（外部ファイル不要のインラインSVG） -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5c96'/%3E%3Cpath d='M6 22c4 0 5-12 10-12s6 12 10 12' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>
@@ -98,17 +105,20 @@
   /* 見出し部 */
   header { padding: 56px 0 20px; }
   .head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .acts { flex: none; display: flex; gap: 8px; }
+  .lang { display: inline-flex; align-items: center; text-decoration: none; }
   .theme {
     flex: none; margin-top: 4px; min-height: 32px; padding: 0 12px;
     border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink2);
     font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer;
   }
-  .theme:hover { border-color: var(--accent); color: var(--accent); }
-  .theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme:hover, .lang:hover { border-color: var(--accent); color: var(--accent); }
+  .theme:focus-visible, .lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   h1 { display: flex; align-items: center; gap: 12px; font-size: 2.1rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: .01em; }
   h1 svg { flex: none; width: 40px; height: 40px; }
   .lead { margin: 0; color: var(--ink2); font-size: 1rem; }
   /* 見出しの下の一文に続く、サイトの成り立ちの補足（説明文より一段控えめ） */
+  .ja-only { margin-left: 8px; font-size: .72rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
   .about { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
   /* 端末内で処理する旨（DESIGN.md 1.2 の --ok）。色だけに頼らず記号と文で示す */
   .local {
@@ -191,11 +201,14 @@
 
   /* スマホ幅：図を小さくし、サブのリンクを本文の下に回す */
   @media (max-width: 600px) {
+    .head-row { flex-wrap: wrap; row-gap: 4px; }
+    .acts { margin-bottom: 10px; }
+    footer a.support { white-space: normal; }
     header { padding-top: 40px; }
     h1 { font-size: 1.7rem; }
     h1 svg { width: 32px; height: 32px; }
     /* スマホ：図を見出しの左に小さく置き、説明文は行の全幅に広げる */
-    .row { grid-template-columns: 48px 1fr 14px; gap: 6px 12px; padding: 14px 14px 14px 16px; align-items: center; }
+    .row { grid-template-columns: 48px minmax(0, 1fr) 14px; gap: 6px 12px; padding: 14px 14px 14px 16px; align-items: center; }
     .body { display: contents; }
     .fig { grid-column: 1; grid-row: 1; width: 48px; height: 32px; }
     h3 { grid-column: 2; grid-row: 1; margin: 0; }
@@ -211,7 +224,7 @@
   <header>
     <div class="head-row">
       <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M6 22c4 0 5-12 10-12s6 12 10 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>QC Workbench</h1>
-      <button class="theme" id="themeBtn" type="button" aria-label="表示テーマを切り替え">表示：自動</button>
+      <div class="acts"><a class="theme lang" href="en/" hreflang="en" lang="en">English</a><button class="theme" id="themeBtn" type="button" aria-label="表示テーマを切り替え">表示：自動</button></div>
     </div>
     <p class="lead">品質管理のための計算ツールと、QC検定・幾何公差の問題集</p>
     <p class="about">自分自身が使いたいツールや教材を少しずつWebアプリ化しています</p>
@@ -297,6 +310,7 @@ const tools = [
     desc: "材料の線膨張係数と温度から、測定値を20℃のときの寸法に換算。温度による寸法変化と、係数のばらつき・温度の誤差によるずれの幅を計算し、使う温度範囲での寸法の変化を図示",
     std: ["JIS B 0680", "線膨張係数", "20℃換算"],
     open: "https://kotaooka.github.io/thermal-expansion-calc/",
+    en: true,
     repo: "https://github.com/kotaooka/thermal-expansion-calc"
   },
   {
@@ -600,8 +614,10 @@ function link(href, text) {
   return a;
 }
 
+const LANG = document.documentElement.lang;
 const app = document.getElementById("app");
 for (const [key, g] of Object.entries(groups)) {
+  if (LANG === "en" && key === "drill") continue;
   const list = tools.filter(t => t.section === key);
   if (list.length === 0) continue;
 
@@ -625,13 +641,14 @@ for (const [key, g] of Object.entries(groups)) {
 
     const body = el("div", "body");
     const h3 = el("h3");
-    h3.append(link(t.open, t.name));
+    h3.append(link(LANG === "en" && t.en ? t.open + "en/" : t.open, t.name));
+    if (LANG === "en" && !t.en) h3.append(el("span", "ja-only", "日本語のみ"));
     body.append(h3);
     body.append(el("p", "desc", t.desc));
     const meta = el("div", "meta");
     if (t.std && t.std.length) {
       const std = el("p", "std");
-      for (const v of t.std) std.append(el("span", /[\u3040-\u30ff\u4e00-\u9fff]/.test(v) ? "jp" : "code", v));
+      for (const v of t.std) std.append(el("span", /[\u3040-\u30ff\u4e00-\u9fff]|[a-z]{4,}/.test(v) ? "jp" : "code", v));
       meta.append(std);
     }
     const sub = el("span", "sub");

@@ -2,8 +2,10 @@ import re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX = ROOT / 'index.html'
-README = ROOT / 'README.md'
+PAGES = [
+    (ROOT / 'index.html', ROOT / 'README.md', '| 区分 | ツール | 公開ページ | リポジトリ |', set()),
+    (ROOT / 'en' / 'index.html', ROOT / 'README.en.md', '| Group | Tool | Web app | Repository |', {'drill'}),
+]
 START, END = '<!-- tools:start -->', '<!-- tools:end -->'
 
 
@@ -36,8 +38,8 @@ def field(obj, key):
     return m.group(1) if m else None
 
 
-def load():
-    html = INDEX.read_text(encoding='utf-8')
+def load(index):
+    html = index.read_text(encoding='utf-8')
     g = re.search(r'const groups\s*=\s*\{(.*?)\n\};', html, re.S)
     t = re.search(r'const tools\s*=\s*\[(.*?)\n\];', html, re.S)
     if not g or not t:
@@ -47,6 +49,7 @@ def load():
     for obj in objects(t.group(1)):
         item = {k: field(obj, k) for k in ('section', 'name', 'open', 'repo')}
         missing = [k for k, v in item.items() if not v]
+        item['en'] = re.search(r'\ben\s*:\s*true\b', obj) is not None
         if missing:
             sys.exit(f'tools 配列に {"・".join(missing)} が無い項目があります：{item.get("name") or obj[:60]}')
         if item['section'] not in groups:
@@ -55,30 +58,40 @@ def load():
     return groups, tools
 
 
-def table(groups, tools):
-    rows = ['| 区分 | ツール | 公開ページ | リポジトリ |', '|---|---|---|---|']
+def table(groups, tools, head, skip, english):
+    rows = [head, '|---|---|---|---|']
     for key, title in groups.items():
+        if key in skip:
+            continue
         for t in (t for t in tools if t['section'] == key):
             repo = t['repo'].rstrip('/').rsplit('/', 1)[-1]
-            rows.append(f'| {title} | {t["name"]} | {t["open"]} | [{repo}]({t["repo"]}) |')
+            url = t['open'] + 'en/' if english and t['en'] else t['open']
+            name = t['name'] if not english or t['en'] else f'{t["name"]} (Japanese only)'
+            rows.append(f'| {title} | {name} | {url} | [{repo}]({t["repo"]}) |')
     return '\n'.join(rows)
+
+
+def update(index, readme_path, head_row, skip, check):
+    name = readme_path.name
+    readme = readme_path.read_text(encoding='utf-8')
+    if readme.count(START) != 1 or readme.count(END) != 1:
+        sys.exit(f'{name} に {START} と {END} を1つずつ置いてください')
+    head, rest = readme.split(START)
+    _, tail = rest.split(END)
+    new = f'{head}{START}\n{table(*load(index), head_row, skip, bool(skip))}\n{END}{tail}'
+    if new == readme:
+        print(f'{name} のツール表は最新です')
+        return
+    if check:
+        sys.exit(f'{name} のツール表が {index.relative_to(ROOT).as_posix()} とずれています。python tools/make_readme.py を実行してください')
+    readme_path.write_text(new, encoding='utf-8', newline='\n')
+    print(f'{name} のツール表を作り直しました')
 
 
 def main():
     check = '--check' in sys.argv[1:]
-    readme = README.read_text(encoding='utf-8')
-    if readme.count(START) != 1 or readme.count(END) != 1:
-        sys.exit(f'README.md に {START} と {END} を1つずつ置いてください')
-    head, rest = readme.split(START)
-    _, tail = rest.split(END)
-    new = f'{head}{START}\n{table(*load())}\n{END}{tail}'
-    if new == readme:
-        print('README.md のツール表は最新です')
-        return
-    if check:
-        sys.exit('README.md のツール表が index.html とずれています。python tools/make_readme.py を実行してください')
-    README.write_text(new, encoding='utf-8', newline='\n')
-    print('README.md のツール表を作り直しました')
+    for page in PAGES:
+        update(*page, check)
 
 
 if __name__ == '__main__':

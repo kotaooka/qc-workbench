@@ -16,7 +16,8 @@
 - `<meta name="description">` と `og:description` の列挙にツールを足す。サイトマップはルートのリポジトリ `kotaooka/kotaooka.github.io` にあるので、そこの `pages.json` にページを足して `python tools/make_sitemap.py` で作り直す（このリポジトリに sitemap.xml は置かない）。
 
 ## 自動で作るもの
-- `README.md` のツール表は、`index.html` の `tools` 配列から `tools/make_readme.py` が作る（main への push で `.github/workflows/readme.yml` が動く）。表は手で直さず、`index.html` を直す。
+- 英語版の `en/index.html` は `index.html` と `i18n/en.json` から `node tools/make-en.js` で作る。`index.html` の文を変えたら訳を足して作り直す（手で直さない。CI の `node tools/make-en.js --check` が食い違いを見つける）。
+- `README.md`・`README.en.md` のツール表は、`index.html` の `tools` 配列から `tools/make_readme.py` が作る（main への push で `.github/workflows/readme.yml` が動く）。表は手で直さず、`index.html` を直す。
 
 ## qc-workbench-new-tool スキル
 - 元のファイルは `skill/qc-workbench-new-tool/`（SKILL.md・references/・`.claude-plugin/plugin.json`）。このリポジトリのルートの `.claude-plugin/marketplace.json` がマーケットプレイスで、claude.ai はここから自動で同期する（main にマージすれば配られる）。`.skill` を作って手で上げることはしない。
