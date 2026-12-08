@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kotaooka.github.io/qc-workbench/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://kotaooka.github.io/cpk-calc/</loc>
@@ -68,5 +68,9 @@
   <url>
     <loc>https://kotaooka.github.io/tape-warp-calc/</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://kotaooka.github.io/thermal-expansion-calc/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>
