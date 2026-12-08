@@ -196,3 +196,141 @@ QC Workbench（このサイト）と、そこに載せるツールの見た目�
 - 単位の表示を切り替えられるようにするときは、SI を基本にし、切り替えても計算結果が変わらないようにする
 - 表示切替（自動・ライト・ダーク）を置く（1.5）。描画の前に当て、ちらつかせない
 - ポータルのカードの図は 132×88 の SVG。色は `currentColor` と `var(--fig-weak)` だけを使う
+
+## 6. 英語版
+
+ポータルと計算ツールには英語版を置く。2 つのドリルとポータルに載せないアプリは日本語だけ。この章に書いていないこと（色・字体・配置・フッターの項目）は、日本語版と同じ規則に従う。
+
+### 6.1 URL と言語の切り替え
+
+- 英語版は日本語版の URL の下の `en/`（例：`https://kotaooka.github.io/cpk-calc/en/`）。ポータルは `https://kotaooka.github.io/qc-workbench/en/`
+- ブラウザの言語で自動に切り替えない。ヘッダーの表示切替のボタンの前に、もう一方の言語へのリンクを置く。日本語版では `English`、英語版では `日本語`。リンクには `hreflang` と `lang`（`en` または `ja`）を付ける
+- 英語版の左上は `QC Workbench › 英語名`（6.2）。`QC Workbench` は英語版のポータル（`/qc-workbench/en/`）へのリンクにする
+- 入力の保存と表示切替の保存キーは日本語版と共通にする（どちらの言語で開いても続きから使える）
+
+### 6.2 名前
+
+画面の左上（h1）とポータルのカードの英語名は次のとおり。リポジトリ名は変えない。
+
+| 日本語名 | 英語名 |
+|---|---|
+| 測定システム解析 | Measurement System Analysis |
+| 工程能力解析 | Process Capability Analysis |
+| 抜取検査計算機 | Acceptance Sampling Calculator |
+| ロジスティック回帰 | Logistic Regression |
+| 実験計画法 | Design of Experiments |
+| 公差積み上げ計算 | Tolerance Stack-up Calculator |
+| はめあい・ねじ公差計算機 | Fit and Thread Tolerance Calculator |
+| 熱膨張計算機 | Thermal Expansion Calculator |
+| 締付けトルク計算機 | Bolt Tightening Torque Calculator |
+| 普通公差計算機 | General Tolerance Calculator |
+| 三角形計算機 | Triangle Calculator |
+| トグルクランプ締圧力計算機 | Toggle Clamp Force Calculator |
+| 両面テープの反り許容計算 | Double-Sided Tape Warp Calculator |
+| 色差計算機 | Color Difference (ΔE) Calculator |
+| データム自由度ビューア | Datum Degrees of Freedom Viewer |
+
+- 英語名は各語の頭を大文字にする（Title Case。前置詞・冠詞・接続詞は小文字）
+- ポータルのグループ名：`Data Analysis (Statistics)`・`Engineering Calculations (Dimensions, Mechanisms, Color)`・`Learn Visually`。英語版のポータルにはドリルのグループを出さない
+
+### 6.3 ページのタイトル（`<title>` と `og:title`）
+
+- 形は `検索される一般名 + Calculator（または Tool） | 主な機能 3〜4 個`。区切りは ` | `（前後に半角空白）、機能は `, ` でつなぐ（例：`Process Capability (Cp, Cpk) Calculator | Ppk, Control Charts, Histogram`）
+- 先頭には英語で検索される言葉を置く。略語は括弧で添える
+- 60 字程度まで。それより後ろは検索結果で切れることがあるので、大事な言葉を前に置く
+- `<title>` と `og:title` は同じ文字列にする
+
+### 6.4 画面の文言
+
+- アメリカ英語で書く（color・analyze）
+- 見出し・ボタン・ラベルは文頭だけを大文字にする（Sentence case。例：`Enter example`）。h1 とポータルの英語名だけは 6.2 の Title Case
+- ボタンは何が起きるかを動詞の命令形で書く（例：`Analyze`、`Compare`、`Enter example`）。入力をまとめて消すボタンは `Clear inputs`、一部だけ消すときは対象を書く（例：`Clear data`）
+- 説明・注意は平叙文で、何が起きていて、どう見ればよいかまで書く（3.4 と同じ考え方）。感嘆符は使わない。`please` は付けない
+- ポータルのカードの説明は動詞の三人称単数で始め、できることを `, ` でつなぐ。最後のピリオドは付けない（例：`Converts a measured length to its size at 20 °C, computes ...`）
+- 数値と単位の間に半角空白を入れる（`150 mm`、`20 °C`、`5 %`）。ただし `±` と `×10⁻⁶/K` は数値に付けて書く。小数点は `.`、桁区切りは入れない
+- 用語は 6.6 の用語表に合わせる。表に無い語は ISO・ASTM などの英語の規格での言い方に合わせ、決めたら用語表に足す
+
+### 6.5 規格の表記
+
+- 対応する国際規格がある JIS は、`JIS B 0401-1 (ISO 286-1)` のように括弧で並べる。並べるのは次をすべて満たすものだけ
+  - 対応の度合いが一致（IDT）か修正（MOD）
+  - 対応先が正式の ISO（原案の ISO/DIS ではない）で、廃止されていない
+  - 修正（MOD）なら、JIS が今の版の ISO に合わせて改正されている（古い版の ISO との MOD は、今の ISO と内容が違うことがあるため並べない）
+  - 対応先が 1 つ（いくつもの ISO をまとめた JIS は並べない）
+- 一致（IDT）でも、対応する ISO に新しい版が出ている（または出ているか確かめられていない）ときは、`JIS B 1054-1 (ISO 3506-1:2009)` のように ISO に年を付け、どの版と同じかを示す
+- 上の条件に合わないもの・同等でない（NEQ）もの・対応する国際規格が無い JIS は、JIS の番号だけを書く。必要なら日本の規格であることを `Japanese Industrial Standard` と添える
+- 計算に使う表は日本語版と同じ JIS の表のまま。国際規格と値が違うところがあるツールは、その旨を「使うときの注意」に書く
+- 対応の表は 6.8
+
+### 6.6 用語表
+
+| 日本語 | 英語 |
+|---|---|
+| 規格（上限・下限） | specification limit (USL, LSL) |
+| 工程能力指数 | process capability index |
+| 管理図 | control chart |
+| 抜取検査 / なみ検査 / きつい検査 / ゆるい検査 | acceptance sampling / normal inspection / tightened inspection / reduced inspection |
+| 合格判定個数 | acceptance number |
+| 直交表 / 擬水準法 / SN比 | orthogonal array / dummy-level method / S/N ratio |
+| はめあい / すきま / しめしろ | fit / clearance / interference |
+| 公差 / 普通公差 | tolerance / general tolerances |
+| 締付けトルク / 軸力 | tightening torque / clamp force |
+| 線膨張係数 | coefficient of linear thermal expansion (CTE) |
+| 測定値 / 換算 | measured value / conversion |
+| 係数のばらつき / 温度の誤差 / ずれの幅 | coefficient uncertainty / temperature error / error range |
+| 最大 / 二乗和 | worst case / RSS |
+| データム / 自由度 | datum / degrees of freedom |
+| 位置度 / 面の輪郭度 | position / profile of a surface |
+| 色差 | color difference |
+| 反り | warp |
+
+### 6.7 フッター・README・データの扱い
+
+- フッター：`GitHub · MIT License · ☕ Support development (Buy Me a Coffee)`。区切りは「 · 」。ほかは 4 章と同じ
+- 表示切替のボタン：`Theme: Auto`・`Theme: Light`・`Theme: Dark`
+- データの扱い（3.6）：画面とポータルは `Your data and files never leave this device`（ポータルは最後のピリオドを付けない）
+- README の英語版は `README.en.md`。構成は 3.7 と同じで、`##` の見出しは `Features`・`Calculation definitions`・`Notes on use`・`Verification`・`For developers`・`License` の 6 つ。リンクの行は `Open the web app`（太字）・`QC Workbench`・`Features`・`Verification`。スクリーンショットは英語版の画面を使う
+- `README.md` のリンクの行の最後に `English`（`README.en.md` へ）を、`README.en.md` には `日本語`（`README.md` へ）を足す
+- README.en.md の箇条書き：`No installation needed: open it in your browser.`・`**Your data and files never leave this device.** All calculations run in your browser.`・`The fonts (BIZ UDPGothic, IBM Plex Mono) are loaded from Google Fonts, so opening the page connects to Google's servers.`・（入力を保存するツール）`Your inputs are saved in this browser and restored the next time you open it.`・`Once opened, it **works offline**. You can also add it to your phone or PC as an app.`
+
+### 6.8 JIS と国際規格の対応
+
+ツールが使っている JIS と、英語版での書き方。2026-12-08 に日本規格協会（JSA）の Webdesk の規格のページ（「対応国際規格」「同等性」「状態」の欄）で確かめた。JIS か ISO が改正されたら、この表と各ツールの表記を直す。
+
+| JIS（年） | 対応する ISO（年） | 度合い | 英語版での書き方 | 主に使うツール |
+|---|---|---|---|---|
+| Z 9020-2:2025 | ISO 7870-2:2023 | MOD | `JIS Z 9020-2 (ISO 7870-2)` | cpk-calc・msa-calc |
+| Z 9015-1:2006 | ISO 2859-1:1999 | IDT | `JIS Z 9015-1 (ISO 2859-1)` | sampling-calc |
+| B 0401-1:2016 / -2:2016 | ISO 286-1:2010 / -2:2010 | IDT | `JIS B 0401-1 (ISO 286-1)`・`JIS B 0401-2 (ISO 286-2)` | fit-calc |
+| B 0205-1〜4:2001 | ISO 68-1:1998・ISO 261:1998・ISO 262:1998・ISO 724:1993 | IDT | `JIS B 0205-1 (ISO 68-1)` など | fit-calc |
+| B 0209-1:2001 | ISO 965-1:1998 | IDT | `JIS B 0209-1 (ISO 965-1:1998)` | fit-calc |
+| B 0209-4:2001 | ISO 965-4:1998 | IDT | `JIS B 0209-4 (ISO 965-4:1998)`。第 4 部は溶融亜鉛めっきのおねじの部なので、使っている表が本当に第 4 部かを確かめてから書く | fit-calc |
+| B 0680:2023 | ISO 1:2022 | MOD | `JIS B 0680 (ISO 1)` | thermal-expansion-calc |
+| B 1084:2007 | ISO 16047:2005 | IDT | `JIS B 1084 (ISO 16047)` | torque-calc |
+| B 1044:2024 | ISO 4042:2022 | IDT | `JIS B 1044 (ISO 4042)` | fit-calc |
+| B 1051:2014 | ISO 898-1:2013 | IDT | `JIS B 1051 (ISO 898-1)` | torque-calc |
+| B 1054-1:2013 | ISO 3506-1:2009 | IDT | `JIS B 1054-1 (ISO 3506-1:2009)` | torque-calc |
+| B 0405:1991 | ISO 2768-1:1989 | IDT | `JIS B 0405 (ISO 2768-1)` | gentol-calc |
+| B 0419:1991 | ISO 2768-2:1989 | IDT | `JIS B 0419 (ISO 2768-2)` | gentol-calc |
+| B 4652:2008 | ISO 6789:2003 | MOD | `JIS B 4652`（ISO 6789 は 2017 年に 2 部に分かれたため並べない） | torque-calc（今は廃止された B 4650 を引いている） |
+| B 1083:2008 | なし | — | `JIS B 1083` | torque-calc |
+| B 1001:1985 | ISO 273:1979 | MOD | `JIS B 1001`（古い版との MOD） | torque-calc |
+| B 1180:2014 | ISO 4014 など 7 件 | MOD | `JIS B 1180`（いくつもの ISO をまとめた JIS） | torque-calc |
+| B 0403:1995 | ISO 8062:1994 | MOD | `JIS B 0403`（ISO 8062:1994 は廃止） | gentol-calc |
+| B 0408:1991・B 0410:1991 | なし | — | `JIS B 0408`・`JIS B 0410` | gentol-calc |
+| B 0022:1984 | ISO 5459:1981 | MOD | `JIS B 0022`（古い版との MOD） | datum-dof |
+| B 0021:1998 | ISO/DIS 1101:1996 | IDT | `JIS B 0021`（対応先が原案） | datum-dof |
+
+- **JIS B 4650（手動式トルクレンチ）は 2008-04-20 に廃止**され、JIS B 4652 に移った。B 4650 を引いているツールは、日本語版も B 4652 に直す
+- JIS Z 9020-2 は 2025 年に改正された。2023 年版を引いているツールは、2025 年版で係数や表が変わっていないかを確かめる
+- 「主に使うツール」は目安。各ツールの英語版を作るときに、README・画面に書いてある JIS をこの表と突き合わせる
+
+### 6.9 検索エンジン向けの記述
+
+日本語版・英語版の両方の `<head>` に置く。
+
+- `canonical` は自分自身の URL
+- `<link rel="alternate" hreflang="ja">`（日本語版）・`hreflang="en"`（英語版）・`hreflang="x-default"`（日本語版）の 3 本
+- `og:locale` は日本語版 `ja_JP`、英語版 `en_US`。もう一方を `og:locale:alternate` に書く
+- 構造化データ（JSON-LD）：計算ツールは `WebApplication`（`name`・`description`・`url`・`inLanguage`・`applicationCategory: "BusinessApplication"`・`operatingSystem: "Any"`・`isAccessibleForFree: true`・`offers`（価格 0））。ポータルは `WebSite`
+- `og:image` は英語版では英語の画面の og 画像（`og-en.png`）
