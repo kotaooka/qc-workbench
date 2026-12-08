@@ -12,7 +12,8 @@ description: QC Workbench（kotaooka.github.io/qc-workbench）に載せる Web �
 - **色**（1 章）：基本色・判定色・系列色、ダークモードの書き方、`theme-color` と manifest、表示切替の保存キー `qc-workbench-theme`（1.5）。表に無い意味の色が要るときだけツールの中で足し、DESIGN.md の 1.4 に書き足す
 - **字体**（2 章）：画面の文字と数値の字体は決まっている。書体の候補は出さない
 - **言葉づかい**（3 章）：ツール名とリポジトリ名、画面の文言、和文と英数字の間、`<title>` と `og:title`、データの扱いの書き方。app-dev-workflow の文言の決まりと違うところは DESIGN.md に従う
-- **README**（3.7）：`##` の見出しは「できること／計算の定義／使うときの注意／計算の検証／開発者向け／ライセンス」の 6 つだけ。app-dev-workflow の README の決まりより優先する
+- **README**（3.7）：`##` の見出しは「できること／計算の定義／使うときの注意／計算の検証／開発者向け／ライセンス」の 6 つだけ。app-dev-workflow の README の決まりより優先する。英語の `README.en.md` は 6.7
+- **英語版**（6 章）：URL は `/en/`、英語名、title の形、文言、規格の書き方（ISO を並べる条件）、検索エンジン向けの head
 - **フッター**（4 章）：決まった項目だけを置く。リポジトリへのリンクはフッターの「GitHub」で満たす。画面に版番号は出さない（app-dev-workflow の既定の「バージョン情報とリンク」より優先。版番号はリポジトリの版番号のファイルとリリースで管理する）。新しいリポジトリには `.github/FUNDING.yml` を置く
 - **配置**（5 章）：左上の `QC Workbench › ツール名`（3.1）、本文の最大幅、スマホ幅でも主な結果がスクロールせずに見えること、表示切替
 
@@ -23,6 +24,10 @@ description: QC Workbench（kotaooka.github.io/qc-workbench）に載せる Web �
 ## push の前の確認
 
 QC Workbench のツール（計算ツール・2 つのドリル）では、push の前に `references/verify.md` の手順を必ず行う。そのリポジトリの `CLAUDE.md` の「push する前に」のコマンドに加え、sw.js の更新漏れ・README の記載・スクリーンショットと og 画像を確かめ、計算や規格の表・期待値を変えたときは `references/standard-checker.md` を別のエージェントに渡して照合させる。各リポジトリに確認の手順や照合役の写しを置かない。
+
+## 英語版
+
+計算ツールには英語版（`/en/`）を必ず置く（2 つのドリルは日本語だけ）。新しいツールは日本語版と同じ PR で英語版も作る。名前・文言・規格の書き方・head は DESIGN.md 6 章、作り方（訳の辞書・生成のスクリプト・テスト）は `references/english.md`。
 
 ## スクリーンショットと og 画像
 

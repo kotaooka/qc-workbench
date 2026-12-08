@@ -19,6 +19,7 @@ python tools/screenshots.py FONT_DIR
 - Google Fonts への要求を FONT_DIR の字体で返し、画面と同じ字体で撮る
 - PC 幅（ライト）と、スマホ幅 390×844・2 倍（ダーク）を撮る。どの画面を撮るかはツールごとに決める
 - og 画像はこのスクリプトでは作らない（下の `tools/make_og.py`）
+- 英語版（`en/index.html`）も同じ画面を撮り、`en-` を頭に付けて保存する（`en-main.png` など。README.en.md が使う）。英語版では字体の読み込みの確かめに使う文字列も英語にする（英語版のページは和文の字体の一部しか読まないため）
 
 ファイルの先頭は次の共通部分にする。`SITE` だけ、`docs/` を公開するツール（stackup-calc）では `ROOT / 'docs'` にする。
 
@@ -82,7 +83,7 @@ python tools/make_og.py [TTF のフォルダ]
 - 字体は BIZ UDPゴシック。数字だけの小さなラベルも同じ字体にする
 - 出力はリポジトリのルートの `og.png`（`docs/` を公開するツールは `docs/og.png`）
 
-ファイルは 2 つに分ける。上の「ツールごとに変えるところ」に `OUT`・`NAME`・`SUBTITLE`・`CHIPS`・`FIG_W` と `figure(d, font)` を書き、下の共通部分はそのまま写す。見本は cpk-calc の `tools/make_og.py`。`figure` の中では座標に `K`（2 倍で描いて縮める係数）を掛け、色は `(255, 255, 255, 不透明度)` と `SOFT` だけを使う。
+ファイルは 2 つに分ける。上の「ツールごとに変えるところ」に `OUT`・`NAME`・`SUBTITLE`・`CHIPS`・`FIG_W` と `figure(d, font)` を書き、下の共通部分はそのまま写す。見本は cpk-calc の `tools/make_og.py`。英語版の `og-en.png` は `--en` を付けて作る。「ツールごとに変えるところ」の後に `EN = "--en" in sys.argv` と、英語のときの `OUT = "og-en.png"`・`NAME`・`SUBTITLE`・`CHIPS` を書き、図の中の文字も英語にする（見本は thermal-expansion-calc の `tools/make_og.py`）。英語は長くなるので、名前を 2〜3 行に分けて左の文字と右の図が重ならないようにする。`figure` の中では座標に `K`（2 倍で描いて縮める係数）を掛け、色は `(255, 255, 255, 不透明度)` と `SOFT` だけを使う。
 
 ## 撮り直すとき
 
