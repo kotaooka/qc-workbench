@@ -271,6 +271,7 @@ QC Workbench（このサイト）と、そこに載せるツールの見た目�
 | 管理図 | control chart |
 | 抜取検査 / なみ検査 / きつい検査 / ゆるい検査 | acceptance sampling / normal inspection / tightened inspection / reduced inspection |
 | 合格判定個数 | acceptance number |
+| 判定の合格 / 条件付き / 不合格 | Pass / Marginal / Fail（MSA・合否の札も同じ。2 段の判定は内容に合わせた言葉でよい） |
 | 直交表 / 擬水準法 / SN比 | orthogonal array / dummy-level method / S/N ratio |
 | はめあい / すきま / しめしろ | fit / clearance / interference |
 | 公差 / 普通公差 | tolerance / general tolerances |
