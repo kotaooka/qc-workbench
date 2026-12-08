@@ -33,6 +33,7 @@
 | データ解析（統計） | 実験計画法 | https://kotaooka.github.io/doe-calc/ | [doe-calc](https://github.com/kotaooka/doe-calc) |
 | 工学計算（寸法・機構・色） | 公差積み上げ計算 | https://kotaooka.github.io/stackup-calc/ | [stackup-calc](https://github.com/kotaooka/stackup-calc) |
 | 工学計算（寸法・機構・色） | はめあい・ねじ公差計算機 | https://kotaooka.github.io/fit-calc/ | [fit-calc](https://github.com/kotaooka/fit-calc) |
+| 工学計算（寸法・機構・色） | 熱膨張計算機 | https://kotaooka.github.io/thermal-expansion-calc/ | [thermal-expansion-calc](https://github.com/kotaooka/thermal-expansion-calc) |
 | 工学計算（寸法・機構・色） | 締付けトルク計算機 | https://kotaooka.github.io/torque-calc/ | [torque-calc](https://github.com/kotaooka/torque-calc) |
 | 工学計算（寸法・機構・色） | 普通公差計算機 | https://kotaooka.github.io/gentol-calc/ | [gentol-calc](https://github.com/kotaooka/gentol-calc) |
 | 工学計算（寸法・機構・色） | 三角形計算機 | https://kotaooka.github.io/triangle-calc/ | [triangle-calc](https://github.com/kotaooka/triangle-calc) |
