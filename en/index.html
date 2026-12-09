@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>QC Workbench | Quality Control Calculators: Cpk, MSA, DOE</title>
-<meta name="description" content="Free quality control and engineering calculators that run in your browser: measurement system analysis (gauge R&R), process capability (Cp, Cpk), acceptance sampling, logistic regression and design of experiments, plus tolerance stack-up, fits and threads, thermal expansion, bolt torque, general tolerances, triangles, toggle clamps, tape warp and color difference (ΔE), and a 3D datum degrees-of-freedom viewer.">
+<meta name="description" content="Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps and tape warp.">
 <meta name="theme-color" content="#1d5c96" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11161b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="QC Workbench | Quality Control Calculators: Cpk, MSA, DOE">
-<meta property="og:description" content="Free quality control and engineering calculators that run in your browser: measurement system analysis (gauge R&R), process capability (Cp, Cpk), acceptance sampling, logistic regression and design of experiments, plus tolerance stack-up, fits and threads, thermal expansion, bolt torque, general tolerances, triangles, toggle clamps, tape warp and color difference (ΔE), and a 3D datum degrees-of-freedom viewer.">
+<meta property="og:description" content="Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps and tape warp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kotaooka.github.io/qc-workbench/en/">
 <meta property="og:site_name" content="QC Workbench">
@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="en" href="https://kotaooka.github.io/qc-workbench/en/">
 <link rel="alternate" hreflang="x-default" href="https://kotaooka.github.io/qc-workbench/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"QC Workbench","description":"Free quality control and engineering calculators that run in your browser: measurement system analysis (gauge R&R), process capability (Cp, Cpk), acceptance sampling, logistic regression and design of experiments, plus tolerance stack-up, fits and threads, thermal expansion, bolt torque, general tolerances, triangles, toggle clamps, tape warp and color difference (ΔE), and a 3D datum degrees-of-freedom viewer.","url":"https://kotaooka.github.io/qc-workbench/en/","inLanguage":"en"}
+{"@context":"https://schema.org","@type":"WebSite","name":"QC Workbench","description":"Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps and tape warp.","url":"https://kotaooka.github.io/qc-workbench/en/","inLanguage":"en"}
 </script>
 <!-- ファビコン（外部ファイル不要のインラインSVG） -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5c96'/%3E%3Cpath d='M6 22c4 0 5-12 10-12s6 12 10 12' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -243,21 +243,13 @@
 <script>
 const groups = {
   stat:  { title: "Data Analysis (Statistics)" },
-  eng:   { title: "Engineering Calculations (Dimensions, Mechanisms, Color)" },
-  learn: { title: "Learn Visually" },
+  meas:  { title: "Measurement and Inspection" },
+  tol:   { title: "Tolerances and Dimensions" },
+  fix:   { title: "Fastening and Holding" },
   drill: { title: "Drills",     note: "Calculation problems use new numbers every time. Includes spaced-repetition review" }
 };
 
 const tools = [
-  {
-    section: "stat", fig: "gauge",
-    name: "Measurement System Analysis",
-    desc: "Separates repeatability and reproducibility with gauge R&R (ANOVA and average-range methods) and judges %GRR and ndc. Also evaluates bias, linearity, stability, Type 1 (Cg, Cgk), and kappa and effectiveness for attribute data",
-    std: ["AIAG MSA 4th ed.", "%GRR / ndc / κ", "Type 1 Cg / Cgk (non-AIAG)"],
-    open: "https://kotaooka.github.io/msa-calc/",
-    en: true,
-    repo: "https://github.com/kotaooka/msa-calc"
-  },
   {
     section: "stat", fig: "cap",
     name: "Process Capability Analysis",
@@ -266,24 +258,6 @@ const tools = [
     open: "https://kotaooka.github.io/cpk-calc/",
     en: true,
     repo: "https://github.com/kotaooka/cpk-calc"
-  },
-  {
-    section: "stat", fig: "oc",
-    name: "Acceptance Sampling Calculator",
-    desc: "Probability of acceptance, n and c for AQL plans, comparing and designing plans with OC curves, and confidence intervals for the defect rate",
-    std: ["MIL-STD-105E", "Partly differs from ISO 2859-1", "Hypergeometric / Clopper-Pearson"],
-    open: "https://kotaooka.github.io/sampling-calc/",
-    en: true,
-    repo: "https://github.com/kotaooka/sampling-calc"
-  },
-  {
-    section: "stat", fig: "logit",
-    name: "Logistic Regression",
-    desc: "Analyzes how measured values relate to a binary outcome such as pass/fail or occurrence. Shows which variables matter, a probability map, and the conditions that reach a target probability",
-    std: ["Logistic Regression", "Firth's method", "Odds ratio / AUC"],
-    open: "https://kotaooka.github.io/logit-calc/",
-    en: true,
-    repo: "https://github.com/kotaooka/logit-calc"
   },
   {
     section: "stat", fig: "doe",
@@ -295,79 +269,34 @@ const tools = [
     repo: "https://github.com/kotaooka/doe-calc"
   },
   {
-    section: "eng", fig: "stack",
-    name: "Tolerance Stack-up Calculator",
-    desc: "Build a dimension chain as a block diagram and evaluate it with worst case, RSS, adjusted RSS and Monte Carlo. Also supports 2D vector loops and geometric tolerances",
-    std: ["WC / RSS / MC", "Position Ⓜ"],
-    open: "https://kotaooka.github.io/stackup-calc/",
+    section: "stat", fig: "logit",
+    name: "Logistic Regression",
+    desc: "Analyzes how measured values relate to a binary outcome such as pass/fail or occurrence. Shows which variables matter, a probability map, and the conditions that reach a target probability",
+    std: ["Logistic Regression", "Firth's method", "Odds ratio / AUC"],
+    open: "https://kotaooka.github.io/logit-calc/",
     en: true,
-    repo: "https://github.com/kotaooka/stackup-calc"
+    repo: "https://github.com/kotaooka/logit-calc"
   },
   {
-    section: "eng", fig: "thread",
-    name: "Fit and Thread Tolerance Calculator",
-    desc: "Draws the tolerance zones of holes and shafts and of internal and external threads, and calculates clearance and interference. Finds how many µm a paint or plating film interferes and how thick it can be, and shows threads in a bolt-and-nut cross section",
-    std: ["JIS B 0401 (ISO 286)", "JIS B 0209 (ISO 965)", "Allowable coating thickness"],
-    open: "https://kotaooka.github.io/fit-calc/",
+    section: "meas", fig: "gauge",
+    name: "Measurement System Analysis",
+    desc: "Separates repeatability and reproducibility with gauge R&R (ANOVA and average-range methods) and judges %GRR and ndc. Also evaluates bias, linearity, stability, Type 1 (Cg, Cgk), and kappa and effectiveness for attribute data",
+    std: ["AIAG MSA 4th ed.", "%GRR / ndc / κ", "Type 1 Cg / Cgk (non-AIAG)"],
+    open: "https://kotaooka.github.io/msa-calc/",
     en: true,
-    repo: "https://github.com/kotaooka/fit-calc"
+    repo: "https://github.com/kotaooka/msa-calc"
   },
   {
-    section: "eng", fig: "thermal",
-    name: "Thermal Expansion Calculator",
-    desc: "Converts a measured length to its size at 20 °C from the material's coefficient of thermal expansion and the temperature. Also calculates dimension change with temperature and the error range from coefficient uncertainty and temperature error, and plots the change over your temperature range",
-    std: ["JIS B 0680 (ISO 1)", "CTE", "Convert to 20 °C"],
-    open: "https://kotaooka.github.io/thermal-expansion-calc/",
+    section: "meas", fig: "oc",
+    name: "Acceptance Sampling Calculator",
+    desc: "Probability of acceptance, n and c for AQL plans, comparing and designing plans with OC curves, and confidence intervals for the defect rate",
+    std: ["MIL-STD-105E", "Partly differs from ISO 2859-1", "Hypergeometric / Clopper-Pearson"],
+    open: "https://kotaooka.github.io/sampling-calc/",
     en: true,
-    repo: "https://github.com/kotaooka/thermal-expansion-calc"
+    repo: "https://github.com/kotaooka/sampling-calc"
   },
   {
-    section: "eng", fig: "torque",
-    name: "Bolt Tightening Torque Calculator",
-    desc: "Calculates the recommended tightening torque and preload from the thread and property class with the VDI 2230 method. Plots the preload range from friction and torque scatter, and also makes torque tables",
-    std: ["VDI 2230", "ISO 898-1", "JIS B 1083"],
-    open: "https://kotaooka.github.io/torque-calc/",
-    en: true,
-    repo: "https://github.com/kotaooka/torque-calc"
-  },
-  {
-    section: "eng", fig: "gentol",
-    name: "General Tolerance Calculator",
-    desc: "Enter a dimension and choose a standard to get the general tolerance and limits for machined, molded plastic, cast and rubber parts. Highlights the matching cell of the table, and also covers general geometric tolerances and thickness tolerances of steel and aluminum sheet",
-    std: ["JIS B 0405 / B 0419 (ISO 2768)", "DIN 16901 / JIS B 0403", "ISO 3302-1"],
-    open: "https://kotaooka.github.io/gentol-calc/",
-    en: true,
-    repo: "https://github.com/kotaooka/gentol-calc"
-  },
-  {
-    section: "eng", fig: "tri",
-    name: "Triangle Calculator",
-    desc: "Solves general and right triangles from side lengths and angles, including area, height and circumcircle. Converts slopes and tapers, and calculates distances and angles from coordinates. Drag the vertices in the drawing to change the shape",
-    std: ["Law of sines and cosines", "Slope / taper", "DMS"],
-    open: "https://kotaooka.github.io/triangle-calc/",
-    en: true,
-    repo: "https://github.com/kotaooka/triangle-calc"
-  },
-  {
-    section: "eng", fig: "clamp",
-    name: "Toggle Clamp Force Calculator",
-    desc: "Calculates the clamping force and handle force at each handle angle from the link dimensions of a hold-down toggle clamp. Also gives the clamping force when locked over center, and converts catalog values for your spindle position",
-    std: ["Four-bar linkage", "Virtual work", "Over center"],
-    open: "https://kotaooka.github.io/clamp-calc/",
-    en: true,
-    repo: "https://github.com/kotaooka/clamp-calc"
-  },
-  {
-    section: "eng", fig: "tape",
-    name: "Double-Sided Tape Warp Calculator",
-    desc: "When bonding two flat plastic plates with 3M GT7100 acrylic foam tape, checks the stress and strain at the tape edge from the warp's spring-back and whether pressing closes the gap, and calculates the maximum warp that can be bonded. Shows bonding and release in a side view",
-    std: ["Beam on elastic foundation", "GT7100 TDS", "Peel energy"],
-    open: "https://kotaooka.github.io/tape-warp-calc/",
-    en: true,
-    repo: "https://github.com/kotaooka/tape-warp-calc"
-  },
-  {
-    section: "eng", fig: "lab",
+    section: "meas", fig: "lab",
     name: "Color Difference (ΔE) Calculator",
     desc: "When a color is carried over from sample A to B to C and on, plots the color difference at each step and in total, the direction of the shift and the margin to the tolerance. Also calculates the midpoint of two colors, and supports five angles and the flop index",
     std: ["CIE76 / CIE94 / CMC", "CIEDE2000", "FI"],
@@ -376,13 +305,85 @@ const tools = [
     repo: "https://github.com/kotaooka/deltae-calc"
   },
   {
-    section: "learn", fig: "dof",
+    section: "tol", fig: "gentol",
+    name: "General Tolerance Calculator",
+    desc: "Enter a dimension and choose a standard to get the general tolerance and limits for machined, molded plastic, cast and rubber parts. Highlights the matching cell of the table, and also covers general geometric tolerances and thickness tolerances of steel and aluminum sheet",
+    std: ["JIS B 0405 / B 0419 (ISO 2768)", "DIN 16901 / JIS B 0403", "ISO 3302-1"],
+    open: "https://kotaooka.github.io/gentol-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/gentol-calc"
+  },
+  {
+    section: "tol", fig: "thread",
+    name: "Fit and Thread Tolerance Calculator",
+    desc: "Draws the tolerance zones of holes and shafts and of internal and external threads, and calculates clearance and interference. Finds how many µm a paint or plating film interferes and how thick it can be, and shows threads in a bolt-and-nut cross section",
+    std: ["JIS B 0401 (ISO 286)", "JIS B 0209 (ISO 965)", "Allowable coating thickness"],
+    open: "https://kotaooka.github.io/fit-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/fit-calc"
+  },
+  {
+    section: "tol", fig: "stack",
+    name: "Tolerance Stack-up Calculator",
+    desc: "Build a dimension chain as a block diagram and evaluate it with worst case, RSS, adjusted RSS and Monte Carlo. Also supports 2D vector loops and geometric tolerances",
+    std: ["WC / RSS / MC", "Position Ⓜ"],
+    open: "https://kotaooka.github.io/stackup-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/stackup-calc"
+  },
+  {
+    section: "tol", fig: "thermal",
+    name: "Thermal Expansion Calculator",
+    desc: "Converts a measured length to its size at 20 °C from the material's coefficient of thermal expansion and the temperature. Also calculates dimension change with temperature and the error range from coefficient uncertainty and temperature error, and plots the change over your temperature range",
+    std: ["JIS B 0680 (ISO 1)", "CTE", "Convert to 20 °C"],
+    open: "https://kotaooka.github.io/thermal-expansion-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/thermal-expansion-calc"
+  },
+  {
+    section: "tol", fig: "tri",
+    name: "Triangle Calculator",
+    desc: "Solves general and right triangles from side lengths and angles, including area, height and circumcircle. Converts slopes and tapers, and calculates distances and angles from coordinates. Drag the vertices in the drawing to change the shape",
+    std: ["Law of sines and cosines", "Slope / taper", "DMS"],
+    open: "https://kotaooka.github.io/triangle-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/triangle-calc"
+  },
+  {
+    section: "tol", fig: "dof",
     name: "Datum Degrees of Freedom Viewer",
     desc: "Step through how datums constrain a part's six degrees of freedom in 3D. Explains the three-plane datum system, cylinder axes and holes, the effect of datum order, and how the tolerance zones of position and surface profile are defined",
     std: ["JIS B 0022", "3-2-1", "Position / surface profile"],
     open: "https://kotaooka.github.io/datum-dof/",
     en: true,
     repo: "https://github.com/kotaooka/datum-dof"
+  },
+  {
+    section: "fix", fig: "torque",
+    name: "Bolt Tightening Torque Calculator",
+    desc: "Calculates the recommended tightening torque and preload from the thread and property class with the VDI 2230 method. Plots the preload range from friction and torque scatter, and also makes torque tables",
+    std: ["VDI 2230", "ISO 898-1", "JIS B 1083"],
+    open: "https://kotaooka.github.io/torque-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/torque-calc"
+  },
+  {
+    section: "fix", fig: "clamp",
+    name: "Toggle Clamp Force Calculator",
+    desc: "Calculates the clamping force and handle force at each handle angle from the link dimensions of a hold-down toggle clamp. Also gives the clamping force when locked over center, and converts catalog values for your spindle position",
+    std: ["Four-bar linkage", "Virtual work", "Over center"],
+    open: "https://kotaooka.github.io/clamp-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/clamp-calc"
+  },
+  {
+    section: "fix", fig: "tape",
+    name: "Double-Sided Tape Warp Calculator",
+    desc: "When bonding two flat plastic plates with 3M GT7100 acrylic foam tape, checks the stress and strain at the tape edge from the warp's spring-back and whether pressing closes the gap, and calculates the maximum warp that can be bonded. Shows bonding and release in a side view",
+    std: ["Beam on elastic foundation", "GT7100 TDS", "Peel energy"],
+    open: "https://kotaooka.github.io/tape-warp-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/tape-warp-calc"
   },
   {
     section: "drill", fig: "chart",

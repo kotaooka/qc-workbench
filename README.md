@@ -27,21 +27,21 @@
 <!-- tools:start -->
 | 区分 | ツール | 公開ページ | リポジトリ |
 |---|---|---|---|
-| データ解析（統計） | 測定システム解析 | https://kotaooka.github.io/msa-calc/ | [msa-calc](https://github.com/kotaooka/msa-calc) |
 | データ解析（統計） | 工程能力解析 | https://kotaooka.github.io/cpk-calc/ | [cpk-calc](https://github.com/kotaooka/cpk-calc) |
-| データ解析（統計） | 抜取検査計算機 | https://kotaooka.github.io/sampling-calc/ | [sampling-calc](https://github.com/kotaooka/sampling-calc) |
-| データ解析（統計） | ロジスティック回帰 | https://kotaooka.github.io/logit-calc/ | [logit-calc](https://github.com/kotaooka/logit-calc) |
 | データ解析（統計） | 実験計画法 | https://kotaooka.github.io/doe-calc/ | [doe-calc](https://github.com/kotaooka/doe-calc) |
-| 工学計算（寸法・機構・色） | 公差積み上げ計算 | https://kotaooka.github.io/stackup-calc/ | [stackup-calc](https://github.com/kotaooka/stackup-calc) |
-| 工学計算（寸法・機構・色） | はめあい・ねじ公差計算機 | https://kotaooka.github.io/fit-calc/ | [fit-calc](https://github.com/kotaooka/fit-calc) |
-| 工学計算（寸法・機構・色） | 熱膨張計算機 | https://kotaooka.github.io/thermal-expansion-calc/ | [thermal-expansion-calc](https://github.com/kotaooka/thermal-expansion-calc) |
-| 工学計算（寸法・機構・色） | 締付けトルク計算機 | https://kotaooka.github.io/torque-calc/ | [torque-calc](https://github.com/kotaooka/torque-calc) |
-| 工学計算（寸法・機構・色） | 普通公差計算機 | https://kotaooka.github.io/gentol-calc/ | [gentol-calc](https://github.com/kotaooka/gentol-calc) |
-| 工学計算（寸法・機構・色） | 三角形計算機 | https://kotaooka.github.io/triangle-calc/ | [triangle-calc](https://github.com/kotaooka/triangle-calc) |
-| 工学計算（寸法・機構・色） | トグルクランプ締圧力計算機 | https://kotaooka.github.io/clamp-calc/ | [clamp-calc](https://github.com/kotaooka/clamp-calc) |
-| 工学計算（寸法・機構・色） | 両面テープの反り許容計算 | https://kotaooka.github.io/tape-warp-calc/ | [tape-warp-calc](https://github.com/kotaooka/tape-warp-calc) |
-| 工学計算（寸法・機構・色） | 色差計算機 | https://kotaooka.github.io/deltae-calc/ | [deltae-calc](https://github.com/kotaooka/deltae-calc) |
-| 図で学ぶ | データム自由度ビューア | https://kotaooka.github.io/datum-dof/ | [datum-dof](https://github.com/kotaooka/datum-dof) |
+| データ解析（統計） | ロジスティック回帰 | https://kotaooka.github.io/logit-calc/ | [logit-calc](https://github.com/kotaooka/logit-calc) |
+| 測定・検査 | 測定システム解析 | https://kotaooka.github.io/msa-calc/ | [msa-calc](https://github.com/kotaooka/msa-calc) |
+| 測定・検査 | 抜取検査計算機 | https://kotaooka.github.io/sampling-calc/ | [sampling-calc](https://github.com/kotaooka/sampling-calc) |
+| 測定・検査 | 色差計算機 | https://kotaooka.github.io/deltae-calc/ | [deltae-calc](https://github.com/kotaooka/deltae-calc) |
+| 公差・寸法 | 普通公差計算機 | https://kotaooka.github.io/gentol-calc/ | [gentol-calc](https://github.com/kotaooka/gentol-calc) |
+| 公差・寸法 | はめあい・ねじ公差計算機 | https://kotaooka.github.io/fit-calc/ | [fit-calc](https://github.com/kotaooka/fit-calc) |
+| 公差・寸法 | 公差積み上げ計算 | https://kotaooka.github.io/stackup-calc/ | [stackup-calc](https://github.com/kotaooka/stackup-calc) |
+| 公差・寸法 | 熱膨張計算機 | https://kotaooka.github.io/thermal-expansion-calc/ | [thermal-expansion-calc](https://github.com/kotaooka/thermal-expansion-calc) |
+| 公差・寸法 | 三角形計算機 | https://kotaooka.github.io/triangle-calc/ | [triangle-calc](https://github.com/kotaooka/triangle-calc) |
+| 公差・寸法 | データム自由度ビューア | https://kotaooka.github.io/datum-dof/ | [datum-dof](https://github.com/kotaooka/datum-dof) |
+| 締結・固定 | 締付けトルク計算機 | https://kotaooka.github.io/torque-calc/ | [torque-calc](https://github.com/kotaooka/torque-calc) |
+| 締結・固定 | トグルクランプ締圧力計算機 | https://kotaooka.github.io/clamp-calc/ | [clamp-calc](https://github.com/kotaooka/clamp-calc) |
+| 締結・固定 | 両面テープの反り許容計算 | https://kotaooka.github.io/tape-warp-calc/ | [tape-warp-calc](https://github.com/kotaooka/tape-warp-calc) |
 | 問題集 | QC2級ドリル | https://kotaooka.github.io/qc2-drill/ | [qc2-drill](https://github.com/kotaooka/qc2-drill) |
 | 問題集 | 幾何公差ドリル | https://kotaooka.github.io/gdt-drill/ | [gdt-drill](https://github.com/kotaooka/gdt-drill) |
 <!-- tools:end -->
