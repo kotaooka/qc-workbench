@@ -314,7 +314,7 @@ QC Workbench（このサイト）と、そこに載せるツールの見た目�
 | B 1054-1:2013 | ISO 3506-1:2009 | IDT | `JIS B 1054-1 (ISO 3506-1:2009)` | torque-calc |
 | B 0405:1991 | ISO 2768-1:1989 | IDT | `JIS B 0405 (ISO 2768-1)` | gentol-calc |
 | B 0419:1991 | ISO 2768-2:1989 | IDT | `JIS B 0419 (ISO 2768-2)` | gentol-calc |
-| B 4652:2008 | ISO 6789:2003 | MOD | `JIS B 4652`（ISO 6789 は 2017 年に 2 部に分かれたため並べない） | torque-calc（今は廃止された B 4650 を引いている） |
+| B 4652:2008 | ISO 6789:2003 | MOD | `JIS B 4652`（ISO 6789 は 2017 年に 2 部に分かれたため並べない） | torque-calc |
 | B 1083:2008 | なし | — | `JIS B 1083` | torque-calc |
 | B 1001:1985 | ISO 273:1979 | MOD | `JIS B 1001`（古い版との MOD） | torque-calc |
 | B 1180:2014 | ISO 4014 など 7 件 | MOD | `JIS B 1180`（いくつもの ISO をまとめた JIS） | torque-calc |
