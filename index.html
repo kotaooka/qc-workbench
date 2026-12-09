@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>QC Workbench｜品質管理の計算ツールと問題集</title>
-<meta name="description" content="工程能力・実験計画法・ロジスティック回帰のデータ解析、測定システム解析・抜取検査・色差の測定と検査、普通公差・はめあい・ねじ・公差積み上げ・熱膨張・三角形・データムと6自由度の公差と寸法、締付けトルク・トグルクランプ・両面テープの反り許容の締結と固定の計算ツールと、QC検定2級・幾何公差の問題集。">
+<meta name="description" content="工程能力・実験計画法・ロジスティック回帰のデータ解析、測定システム解析・抜取検査・色差の測定と検査、普通公差・はめあい・ねじ・公差積み上げ・熱膨張・三角形・データムと6自由度の公差と寸法、締付けトルク・トグルクランプ・両面テープの反り許容・片持ち梁のそりと押し付け力の締結と固定の計算ツールと、QC検定2級・幾何公差の問題集。">
 <meta name="theme-color" content="#1d5c96" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11161b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="QC Workbench｜品質管理の計算ツールと問題集">
-<meta property="og:description" content="工程能力・実験計画法・ロジスティック回帰のデータ解析、測定システム解析・抜取検査・色差の測定と検査、普通公差・はめあい・ねじ・公差積み上げ・熱膨張・三角形・データムと6自由度の公差と寸法、締付けトルク・トグルクランプ・両面テープの反り許容の締結と固定の計算ツールと、QC検定2級・幾何公差の問題集。">
+<meta property="og:description" content="工程能力・実験計画法・ロジスティック回帰のデータ解析、測定システム解析・抜取検査・色差の測定と検査、普通公差・はめあい・ねじ・公差積み上げ・熱膨張・三角形・データムと6自由度の公差と寸法、締付けトルク・トグルクランプ・両面テープの反り許容・片持ち梁のそりと押し付け力の締結と固定の計算ツールと、QC検定2級・幾何公差の問題集。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kotaooka.github.io/qc-workbench/">
 <meta property="og:site_name" content="QC Workbench">
@@ -25,7 +25,7 @@
 <link rel="alternate" hreflang="en" href="https://kotaooka.github.io/qc-workbench/en/">
 <link rel="alternate" hreflang="x-default" href="https://kotaooka.github.io/qc-workbench/">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebSite", "name": "QC Workbench", "description": "工程能力・実験計画法・ロジスティック回帰のデータ解析、測定システム解析・抜取検査・色差の測定と検査、普通公差・はめあい・ねじ・公差積み上げ・熱膨張・三角形・データムと6自由度の公差と寸法、締付けトルク・トグルクランプ・両面テープの反り許容の締結と固定の計算ツールと、QC検定2級・幾何公差の問題集。", "url": "https://kotaooka.github.io/qc-workbench/", "inLanguage": "ja"}
+{"@context": "https://schema.org", "@type": "WebSite", "name": "QC Workbench", "description": "工程能力・実験計画法・ロジスティック回帰のデータ解析、測定システム解析・抜取検査・色差の測定と検査、普通公差・はめあい・ねじ・公差積み上げ・熱膨張・三角形・データムと6自由度の公差と寸法、締付けトルク・トグルクランプ・両面テープの反り許容・片持ち梁のそりと押し付け力の締結と固定の計算ツールと、QC検定2級・幾何公差の問題集。", "url": "https://kotaooka.github.io/qc-workbench/", "inLanguage": "ja"}
 </script>
 <!-- ファビコン（外部ファイル不要のインラインSVG） -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5c96'/%3E%3Cpath d='M6 22c4 0 5-12 10-12s6 12 10 12' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -385,6 +385,15 @@ const tools = [
     repo: "https://github.com/kotaooka/tape-warp-calc"
   },
   {
+    section: "fix", fig: "cantilever",
+    name: "片持ち梁たわみ計算機",
+    desc: "樹脂の板を片持ち梁とみなし、そり量と押し付け力を相互に換算。板厚・弾性率・距離のばらつきによる力の範囲と、根元の曲げ応力・ひずみを計算し、そり量と力の関係を図示",
+    std: ["P = 3EIδ / L³", "曲げ弾性率", "N / gf"],
+    open: "https://kotaooka.github.io/cantilever-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/cantilever-calc"
+  },
+  {
     section: "drill", fig: "chart",
     name: "QC2級ドリル",
     desc: "QC検定2級の出題範囲（レベル表164項目）を網羅。本試験形式の大問と模擬試験つき",
@@ -508,6 +517,14 @@ const figs = {
       <rect x="42" y="56" width="78" height="14" fill="var(--fig-weak)" stroke="currentColor" stroke-width="1.5"/>
       <path d="M98 40V50M120 40V50M101 45H117" stroke="currentColor" stroke-width="1.5"/>
       <path d="M104 42L101 45L104 48M114 42L117 45L114 48" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+  },
+  cantilever() {
+    return `<rect x="10" y="20" width="10" height="56" fill="var(--fig-weak)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M20 50H112" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity=".6"/>
+      <rect x="98" y="58" width="26" height="18" fill="var(--fig-weak)" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M20 50Q72 50 111 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M111 6V22" stroke="currentColor" stroke-width="1.5"/><path d="M107 18L111 23L115 18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M124 30V50M121 30H127M121 50H127" stroke="currentColor" stroke-width="1.2"/>`;
   },
   tape() {
     const arrow = x => `<path d="M${x} 45V53" stroke="currentColor" stroke-width="1.5"/><path d="M${x - 4} 48L${x} 43L${x + 4} 48" fill="none" stroke="currentColor" stroke-width="1.5"/>`;

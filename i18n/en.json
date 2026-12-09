@@ -1,6 +1,6 @@
 {
   "QC Workbench｜品質管理の計算ツールと問題集": "QC Workbench | Quality Control Calculators: Cpk, MSA, DOE",
-  "工程能力・実験計画法・ロジスティック回帰のデータ解析、測定システム解析・抜取検査・色差の測定と検査、普通公差・はめあい・ねじ・公差積み上げ・熱膨張・三角形・データムと6自由度の公差と寸法、締付けトルク・トグルクランプ・両面テープの反り許容の締結と固定の計算ツールと、QC検定2級・幾何公差の問題集。": "Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps and tape warp.",
+  "工程能力・実験計画法・ロジスティック回帰のデータ解析、測定システム解析・抜取検査・色差の測定と検査、普通公差・はめあい・ねじ・公差積み上げ・熱膨張・三角形・データムと6自由度の公差と寸法、締付けトルク・トグルクランプ・両面テープの反り許容・片持ち梁のそりと押し付け力の締結と固定の計算ツールと、QC検定2級・幾何公差の問題集。": "Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps, tape warp and cantilever warp force.",
   "QC Workbench：品質管理の計算ツールと、QC検定・幾何公差の問題集。測定システム解析・工程能力解析・実験計画法・公差積み上げ計算・はめあい・ねじ公差計算機・QC2級ドリル・幾何公差ドリル": "QC Workbench: quality control calculators. Measurement System Analysis, Process Capability Analysis, Design of Experiments, Tolerance Stack-up Calculator, Fit and Thread Tolerance Calculator, and more",
   "表示テーマを切り替え": "Switch theme",
   "表示：自動": "Theme: Auto",
@@ -83,6 +83,10 @@
   "3MのアクリルフォームテープGT7100で樹脂の平板2枚を貼るとき、反りの戻り力によるテープ端の応力・伸びと、圧着で隙間が閉じるかを判定し、貼れる反りの上限を計算。貼って離すまでを横から見た図で表示": "When bonding two flat plastic plates with 3M GT7100 acrylic foam tape, checks the stress and strain at the tape edge from the warp's spring-back and whether pressing closes the gap, and calculates the maximum warp that can be bonded. Shows bonding and release in a side view",
   "弾性床上の梁": "Beam on elastic foundation",
   "剥離エネルギー": "Peel energy",
+
+  "片持ち梁たわみ計算機": "Cantilever Deflection Calculator",
+  "樹脂の板を片持ち梁とみなし、そり量と押し付け力を相互に換算。板厚・弾性率・距離のばらつきによる力の範囲と、根元の曲げ応力・ひずみを計算し、そり量と力の関係を図示": "Treats a plastic plate as a cantilever beam and converts between warp and pressing force, computes the force range from thickness, modulus and length variation and the bending stress and strain at the root, and charts warp against force",
+  "曲げ弾性率": "Flexural modulus",
 
   "色差計算機": "Color Difference (ΔE) Calculator",
   "試料A → B → C … と色を引き継いだときの各段と累積の色差、ずれの向き、許容差の余裕を図示。2色の中間色も計算。5角度とフロップインデックスにも対応": "When a color is carried over from sample A to B to C and on, plots the color difference at each step and in total, the direction of the shift and the margin to the tolerance. Also calculates the midpoint of two colors, and supports five angles and the flop index",
