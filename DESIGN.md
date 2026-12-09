@@ -76,6 +76,7 @@ QC Workbench（このサイト）と、そこに載せるツールの見た目�
 
 - `<meta name="theme-color">` はライト `#1d5c96`、ダーク `#11161b` の 2 本を `media` 付きで置く
 - PWA の manifest は `theme_color: #1d5c96`、`background_color: #eef1f4`
+- 英語版の manifest の `short_name`（ホーム画面のアイコンの下の名前）は辞書で訳さず、分野の短い語を 12 字以内で書く：Cpk・MSA・DOE・Logistic・Sampling・Thermal・Stack-up・Gen. Tol.・Fits・Triangle・Torque・Clamp・ΔE・Datum DOF・Tape Warp
 - アプリアイコン・ファビコン・og 画像の地の色は `#1d5c96`（og 画像は下に向けて少し暗くしてよい）
 - ダークモードは `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {…} }` と `:root[data-theme="dark"] {…}` の両方に同じ値を書く
 - 表示切替（自動・ライト・ダーク）の保存キーは全ツール共通の `qc-workbench-theme`
