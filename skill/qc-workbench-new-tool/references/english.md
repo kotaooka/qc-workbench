@@ -18,6 +18,7 @@ QC Workbench の計算ツールとポータルには英語版を置く（2 つ�
 | `tools/make-en.js` | `index.html` と辞書から `en/index.html` と `js/i18n-en.js`（`window.I18N_EN`）を作る。lang・canonical・og:url・og:locale・og:image（`og-en.png`）・ポータルへのリンク（`/qc-workbench/en/`）・言語のリンク（`日本語`）を英語版のものにし、相対パスに `../` を付け、JSON-LD の値を訳す。数値と単位の間の空白は改行しない空白（U+00A0）にする。訳の無い文があれば一覧を出して終了コード 1 |
 | `js/i18n.js` | `I18N.t('日本語の文', 値…)`。`<html lang="en">` のときだけ辞書で置き換え、`{0}` に値を差し込む |
 | `js/` の画面処理 | 画面に出る文をすべて `t()` で囲む。テンプレート文字列に日本語を直接書かず、`t('{0}℃のときの寸法', x)` の形にする。グラフの軸・凡例・ツールチップ・エラー・トースト・コピーする文・書き出すファイルの見出し・`aria-label`・`title` も対象。読み込むファイルの列名など、利用者のデータを解釈する文字列は訳さない |
+| `en/manifest.webmanifest` | `make-en.js` が `manifest.webmanifest` と辞書から作る英語版の manifest（name・short_name・description を訳し、`lang: "en"`、`id`・`start_url`・`scope` は `./`、アイコンは `../icons/…`）。英語版の `<link rel="manifest">` はこれを指す。`sw.js` の `ASSETS` にも入れる |
 | `tools/i18n-scan.js` | JS の文字列から日本語を含むものを集める（テストが使う） |
 | `tools/check-en.js` | Playwright で、日本語版と英語版に同じ入力（正常・境界・不正）を入れて数値が一致すること、全部の選択肢・モード・ボタンの後で英語版に日本語が残らないこと、言語のリンク、コンソールのエラーが無いことを確かめる |
 | `sw.js` | 英語版のファイル（`./en/`・`./en/index.html`・`./js/i18n-en.js`・`./js/i18n.js`）を `ASSETS` に入れ、ナビゲーションは日本語版と英語版で別のキャッシュのキーにする |
