@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>QC Workbench | Quality Control Calculators: Cpk, MSA, DOE</title>
-<meta name="description" content="Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps and tape warp.">
+<meta name="description" content="Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps, tape warp and cantilever warp force.">
 <meta name="theme-color" content="#1d5c96" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11161b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="QC Workbench | Quality Control Calculators: Cpk, MSA, DOE">
-<meta property="og:description" content="Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps and tape warp.">
+<meta property="og:description" content="Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps, tape warp and cantilever warp force.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kotaooka.github.io/qc-workbench/en/">
 <meta property="og:site_name" content="QC Workbench">
@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="en" href="https://kotaooka.github.io/qc-workbench/en/">
 <link rel="alternate" hreflang="x-default" href="https://kotaooka.github.io/qc-workbench/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"QC Workbench","description":"Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps and tape warp.","url":"https://kotaooka.github.io/qc-workbench/en/","inLanguage":"en"}
+{"@context":"https://schema.org","@type":"WebSite","name":"QC Workbench","description":"Free quality control and engineering calculators that run in your browser: process capability (Cp, Cpk), design of experiments and logistic regression; measurement system analysis (gauge R&R), acceptance sampling and color difference (ΔE); general tolerances, fits and threads, tolerance stack-up, thermal expansion, triangles and a 3D datum degrees-of-freedom viewer; and bolt torque, toggle clamps, tape warp and cantilever warp force.","url":"https://kotaooka.github.io/qc-workbench/en/","inLanguage":"en"}
 </script>
 <!-- ファビコン（外部ファイル不要のインラインSVG） -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5c96'/%3E%3Cpath d='M6 22c4 0 5-12 10-12s6 12 10 12' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -386,6 +386,15 @@ const tools = [
     repo: "https://github.com/kotaooka/tape-warp-calc"
   },
   {
+    section: "fix", fig: "cantilever",
+    name: "Cantilever Deflection Calculator",
+    desc: "Treats a plastic plate as a cantilever beam and converts between warp and pressing force, computes the force range from thickness, modulus and length variation and the bending stress and strain at the root, and charts warp against force",
+    std: ["P = 3EIδ / L³", "Flexural modulus", "N / gf"],
+    open: "https://kotaooka.github.io/cantilever-calc/",
+    en: true,
+    repo: "https://github.com/kotaooka/cantilever-calc"
+  },
+  {
     section: "drill", fig: "chart",
     name: "QC Level 2 Drill",
     desc: "Covers the QC Certification Level 2 syllabus",
@@ -509,6 +518,14 @@ const figs = {
       <rect x="42" y="56" width="78" height="14" fill="var(--fig-weak)" stroke="currentColor" stroke-width="1.5"/>
       <path d="M98 40V50M120 40V50M101 45H117" stroke="currentColor" stroke-width="1.5"/>
       <path d="M104 42L101 45L104 48M114 42L117 45L114 48" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+  },
+  cantilever() {
+    return `<rect x="10" y="20" width="10" height="56" fill="var(--fig-weak)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M20 50H112" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity=".6"/>
+      <rect x="98" y="58" width="26" height="18" fill="var(--fig-weak)" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M20 50Q72 50 111 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M111 6V22" stroke="currentColor" stroke-width="1.5"/><path d="M107 18L111 23L115 18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M124 30V50M121 30H127M121 50H127" stroke="currentColor" stroke-width="1.2"/>`;
   },
   tape() {
     const arrow = x => `<path d="M${x} 45V53" stroke="currentColor" stroke-width="1.5"/><path d="M${x - 4} 48L${x} 43L${x + 4} 48" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
