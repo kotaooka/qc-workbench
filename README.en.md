@@ -43,6 +43,7 @@
 | Fastening and Holding | Bolt Tightening Torque Calculator | https://kotaooka.github.io/torque-calc/en/ | [torque-calc](https://github.com/kotaooka/torque-calc) |
 | Fastening and Holding | Toggle Clamp Force Calculator | https://kotaooka.github.io/clamp-calc/en/ | [clamp-calc](https://github.com/kotaooka/clamp-calc) |
 | Fastening and Holding | Double-Sided Tape Warp Calculator | https://kotaooka.github.io/tape-warp-calc/en/ | [tape-warp-calc](https://github.com/kotaooka/tape-warp-calc) |
+| Fastening and Holding | Cantilever Deflection Calculator | https://kotaooka.github.io/cantilever-calc/en/ | [cantilever-calc](https://github.com/kotaooka/cantilever-calc) |
 <!-- tools:end -->
 
 ## License

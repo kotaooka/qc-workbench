@@ -42,6 +42,7 @@
 | 締結・固定 | 締付けトルク計算機 | https://kotaooka.github.io/torque-calc/ | [torque-calc](https://github.com/kotaooka/torque-calc) |
 | 締結・固定 | トグルクランプ締圧力計算機 | https://kotaooka.github.io/clamp-calc/ | [clamp-calc](https://github.com/kotaooka/clamp-calc) |
 | 締結・固定 | 両面テープの反り許容計算 | https://kotaooka.github.io/tape-warp-calc/ | [tape-warp-calc](https://github.com/kotaooka/tape-warp-calc) |
+| 締結・固定 | 片持ち梁たわみ計算機 | https://kotaooka.github.io/cantilever-calc/ | [cantilever-calc](https://github.com/kotaooka/cantilever-calc) |
 | 問題集 | QC2級ドリル | https://kotaooka.github.io/qc2-drill/ | [qc2-drill](https://github.com/kotaooka/qc2-drill) |
 | 問題集 | 幾何公差ドリル | https://kotaooka.github.io/gdt-drill/ | [gdt-drill](https://github.com/kotaooka/gdt-drill) |
 <!-- tools:end -->
