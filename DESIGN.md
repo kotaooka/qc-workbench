@@ -262,6 +262,7 @@ QC Workbench（このサイト）と、そこに載せるツールの見た目�
 - 一致（IDT）でも、対応する ISO に新しい版が出ている（または出ているか確かめられていない）ときは、`JIS B 1054-1 (ISO 3506-1:2009)` のように ISO に年を付け、どの版と同じかを示す
 - 上の条件に合わないもの・同等でない（NEQ）もの・対応する国際規格が無い JIS は、JIS の番号だけを書く。必要なら日本の規格であることを `Japanese Industrial Standard` と添える
 - 計算に使う表は日本語版と同じ JIS の表のまま。国際規格と値が違うところがあるツールは、その旨を「使うときの注意」に書く
+- 部に分かれた JIS を部番号なしで引くとき（日本語版が部番号なしで書いているとき）は、各部が上の条件を満たす場合だけ `JIS B 0401 (ISO 286)` のように ISO も部番号なしで並べる
 - 対応の表は 6.8
 
 ### 6.6 用語表
@@ -287,6 +288,25 @@ QC Workbench（このサイト）と、そこに載せるツールの見た目�
 | 位置度 / 面の輪郭度 | position / profile of a surface |
 | 色差 | color difference |
 | 反り | warp |
+| 公差域クラス / 公差等級（IT） | tolerance class / tolerance grade（ISO 286。普通公差の精級〜極粗級は ISO 2768 に合わせて tolerance class） |
+| 基準寸法 / 上・下の許容差 | nominal size / upper / lower limit deviation |
+| 有効径 / 応力断面積 | pitch diameter / stress area |
+| 強度区分 / 降伏点 | property class / yield strength |
+| 許容締付け軸力（VDI 2230 の FMzul） | permissible assembly preload（ほかの「軸力」は clamp force） |
+| 締圧力（クランプ） | clamping force（ボルトの軸力 clamp force と分ける） |
+| 不良率 / 不良品 | fraction (percent) nonconforming / nonconforming item |
+| 規格外れ（率） | out of spec |
+| 異常判定ルール | tests for special causes |
+| 試料 | sample |
+| 寄与率 | contribution ratio（分散分析）/ contribution（公差の積み上げの寄与） |
+| 許容差の配分 | tolerance allocation |
+| 定盤 | surface plate |
+| 公差記入枠 / 公差域 / 理論的に正確な寸法 | feature control frame / tolerance zone / theoretically exact dimension |
+| データム形体 / 第1・第2・第3データム | datum feature / primary / secondary / tertiary datum |
+| 直角度 / 振れ | perpendicularity / run-out（規格の語は ISO の綴りのまま） |
+| 「解説」タブ / 「計算」タブ | Guide / Calculation |
+| 結果をコピー（Excel用） | Copy results (for Excel) |
+| 判定なし | N/A |
 
 ### 6.7 フッター・README・データの扱い
 
