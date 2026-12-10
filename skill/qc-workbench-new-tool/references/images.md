@@ -19,7 +19,7 @@ python tools/screenshots.py FONT_DIR
 - Google Fonts への要求を FONT_DIR の字体で返し、画面と同じ字体で撮る
 - PC 幅（ライト）と、スマホ幅 390×844・2 倍（ダーク）を撮る。どの画面を撮るかはツールごとに決める
 - og 画像はこのスクリプトでは作らない（下の `tools/make_og.py`）
-- 英語版（`en/index.html`）も同じ画面を撮り、`en-` を頭に付けて保存する（`en-main.png` など。README.en.md が使う）。英語版では字体の読み込みの確かめに使う文字列も英語にする（英語版のページは和文の字体の一部しか読まないため）
+- 英語版（`en/index.html`）も同じ画面を撮り、`en-` を頭に付けて保存する（`en-main.png` など。README.en.md が使う）。字体の確かめ方は下の「字体の確かめ方」
 
 ファイルの先頭は次の共通部分にする。`SITE` だけ、`docs/` を公開するツール（stackup-calc）では `ROOT / 'docs'` にする。
 
@@ -69,7 +69,24 @@ def route_fonts(page):
 # ---- ここまで共通 ----
 ```
 
-ページを開くときは `service_workers='block'` の context で `route_fonts(page)` を呼んでから `page.goto(URL)` し、`document.fonts.check` で 2 つの字体が読めたことを確かめてから撮る。
+ページを開くときは `service_workers='block'` の context で `route_fonts(page)` を呼んでから `page.goto(URL)` し、下の「字体の確かめ方」で 2 つの字体が読めたことを確かめてから撮る。
+
+### 字体の確かめ方
+
+`document.fonts.load` で読み込んでから `document.fonts.check` で確かめる。`check` だけにしない。
+
+```python
+ok = page.evaluate("""async ([ui, num]) => { await document.fonts.ready;
+    await document.fonts.load("15px 'BIZ UDPGothic'", ui);
+    await document.fonts.load("500 15px 'IBM Plex Mono'", num);
+    return [document.fonts.check("15px 'BIZ UDPGothic'", ui), document.fonts.check("500 15px 'IBM Plex Mono'", num)]; }""", [UI_TEXT, NUM_TEXT])
+assert all(ok), f'フォント未読込: {ok}'
+```
+
+- `UI_TEXT` は画面にある見出しなどの文字。日本語ページでは日本語、英語ページでは英語にする（例：`'工程能力'` と `'Capability'`）
+- `NUM_TEXT` は等幅で出す数字（例：`'1.33'`）。最初の画面に数字が無くても、先に読み込むので確かめられる
+- 太字など、ほかの太さも確かめるときは、同じように `load` してから `check` を足す
+- `check` は、文字を範囲に含む字体の分割がすべて読み込まれていないと false を返す。BIZ UDPゴシックは分割されていて、半角スペースは英字の分割と和文の分割の 2 つに入っている。英語ページは和文の分割を読まないので、`load` をせずにスペースを含む文字で確かめると、字体が読めていても止まる
 
 ## `tools/make_og.py`
 
