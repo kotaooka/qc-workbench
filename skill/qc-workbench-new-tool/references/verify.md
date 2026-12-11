@@ -10,7 +10,8 @@ QC Workbench のツール（計算ツール・2 つのドリル）で、push の
 
    | 形 | 公開ファイル | 確かめること |
    |---|---|---|
-   | ルートを公開する計算ツール | `index.html`・`js/`・`icons/`・`docs/explanation.md` など利用者に届くもの | `git diff origin/main -- sw.js` で `VERSION` が上がっている。新しく公開に加えたファイルが `ASSETS` にある |
+   | `version.js` を持つ計算ツール（datum-dof と、これから作るツール） | `index.html`・`js/`・`icons/` など利用者に届くもの | `git diff origin/main -- version.js` で版が上がっている。新しく公開に加えたファイルが `sw.js` の `ASSETS` にある |
+   | ルートを公開する計算ツール（上以外） | `index.html`・`js/`・`icons/`・`docs/explanation.md` など利用者に届くもの | `git diff origin/main -- sw.js` で `VERSION` が上がっている。新しく公開に加えたファイルが `ASSETS` にある |
    | `docs/` を公開する計算ツール（stackup-calc） | `src/` と、`docs/` の中の利用者に届くもの | `git diff origin/main -- docs/sw.js` で `VERSION` が上がっている。新しいファイルが `ASSETS` にある |
    | 2 つのドリル | 保存するファイル（アイコンなど） | 増やした・差し替えたときは `docs/sw.js` の `CORE` に入っていて、`CACHE` の末尾の番号が上がっている。`docs/index.html` だけの変更なら書き換え不要（ページ本体は通信優先で取る） |
 

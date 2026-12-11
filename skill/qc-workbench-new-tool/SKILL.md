@@ -30,7 +30,7 @@ description: QC Workbench（kotaooka.github.io/qc-workbench）に載せる Web �
 - **言葉づかい**（「言葉づかい」の章）：ツール名とリポジトリ名、画面の文言、和文と英数字の間、`<title>` と `og:title`、データの扱いの書き方。app-dev-workflow の文言の決まりと違うところは DESIGN.md に従う
 - **README**（「README の構成」の節）：先頭のブロックと `##` の見出しの組み方は DESIGN.md のとおりにし、見出しを足さない。app-dev-workflow の README の決まりより優先する。英語の `README.en.md` は「英語版」の章の「フッター・README・データの扱い」の節
 - **英語版**（「英語版」の章）：URL は `/en/`、英語名、title の形、文言、規格の書き方（ISO を並べる条件）、検索エンジン向けの head
-- **フッター**（「フッターと支援リンク」の章）：決まった項目だけを置く。リポジトリへのリンクはフッターの「GitHub」で満たす。画面に版番号は出さない（app-dev-workflow の既定の「バージョン情報とリンク」より優先。版番号はリポジトリの版番号のファイルとリリースで管理する）。新しいリポジトリには `.github/FUNDING.yml` を置く
+- **フッター**（「フッターと支援リンク」の章）：決まった項目だけを置く。リポジトリへのリンクはフッターの「GitHub」で満たす。画面に版番号は出さない（app-dev-workflow の既定の「バージョン情報とリンク」より優先。版番号は `version.js` で管理し、main へのマージで Release を作る。`references/new-repo.md`）。新しいリポジトリには `.github/FUNDING.yml` を置く
 - **配置**（「画面の配置」の章）：左上の `QC Workbench › ツール名`（「名前」の節）、本文の最大幅、スマホ幅でも主な結果がスクロールせずに見えること、表示切替
 
 ## コードの書き方
@@ -40,6 +40,8 @@ description: QC Workbench（kotaooka.github.io/qc-workbench）に載せる Web �
 ## リポジトリの形
 
 ルートの `index.html` と `js/` をビルドせずに公開する。スクリーンショットは `docs/screenshots/`、開発メモは `docs/development.md`。ページを 1 ファイルにまとめる必要があるもの（Android に同梱するドリル、エンジンを Web Worker に渡す stackup-calc）だけ、`src/` から `tools/build.py` で `docs/index.html` を作って `docs/` を公開する。
+
+新しいツールのリポジトリに最初に入れるもの（版番号のファイル `version.js`・`sw.js`・manifest・アイコン・英語版・撮影の共通部分・`FUNDING.yml`・`release.yml`・`CLAUDE.md` の節）は `references/new-repo.md`。app-dev-workflow の `references/setup.md` が決めるものは、そちらのとおりに入れる。
 
 ## push の前の確認
 
