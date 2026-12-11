@@ -8,7 +8,8 @@
 
 - Python 3.11 以上（`tools/build.py` が使う markdown の最新版（CI が入れるもの）が 3.10 以下では入らない）
 - `pip install playwright pillow` と `python -m playwright install chromium`
-- 画面の字体：`npm pack @fontsource/biz-udpgothic @fontsource/ibm-plex-mono` を展開し、`fontsource-biz-udpgothic-*/package` と `fontsource-ibm-plex-mono-*/package` を 1 つのフォルダ（FONT_DIR）に置く
+- 画面の字体：`npm pack @fontsource/biz-udpgothic@5.3.0 @fontsource/ibm-plex-mono@5.3.1` を展開し、`fontsource-biz-udpgothic-*/package` と `fontsource-ibm-plex-mono-*/package` を 1 つのフォルダ（FONT_DIR）に置く
+- 字体の版は上の版に固定する（版が変わると、画面を変えていなくても画像が少しずつ変わるため）。版を上げるときは、このファイルを直してから全ツールの画像を撮り直す
 - og 画像の字体：BIZ UDPゴシックの TTF（`BIZUDPGothic-Regular.ttf`・`BIZUDPGothic-Bold.ttf`。Google Fonts の `ofl/bizudpgothic`）を 1 つのフォルダに置く。Windows に入っていればフォルダの指定は要らない
 
 ## `tools/screenshots.py`
@@ -21,6 +22,7 @@ python tools/screenshots.py FONT_DIR
 - Google Fonts への要求を FONT_DIR の字体で返し、画面と同じ字体で撮る
 - PC 幅（ライト）と、スマホ幅 390×844・2 倍（ダーク）を撮る。どの画面を撮るかはツールごとに決める
 - og 画像はこのスクリプトでは作らない（下の `tools/make_og.py`）
+- app-dev-workflow の `check-web.mjs` も画面を撮るが、それは検査とリリース前の確認に使い、README には使わない。README の画像は `screenshots.py` で撮る
 - 英語版（`en/index.html`）も同じ画面を撮り、`en-` を頭に付けて保存する（`en-main.png` など。README.en.md が使う）。字体の確かめ方は下の「字体の確かめ方」
 
 共通部分は `tools/qcw_shot.py` に置き、`screenshots.py` には撮る画面のことだけを書く。`qcw_shot.py` はこのスキルの `assets/qcw_shot.py` をそのまま写し、リポジトリで書き換えない。`docs/` を公開するツール（stackup-calc）は `serve(ROOT / 'docs')` にする。
@@ -68,8 +70,8 @@ with sync_playwright() as p:
 python tools/make_og.py [TTF のフォルダ]
 ```
 
-- 1200×630。地は `#1d5c96` から下に向けて少し暗く（DESIGN.md 1.5）。ポータル（qc-workbench の `tools/make_og.py`）と同じ組み方にする
-- 左：`QC Workbench`、ツール名（太字。長ければ 2 行）、説明 2 行、規格・手法の札 1〜2 段。札の区切りは DESIGN.md 3.2（「 / 」）
+- 1200×630。地は `#1d5c96` から下に向けて少し暗く（DESIGN.md の「色以外で合わせるところ」の節）。ポータル（qc-workbench の `tools/make_og.py`）と同じ組み方にする
+- 左：`QC Workbench`、ツール名（太字。長ければ 2 行）、説明 2 行、規格・手法の札 1〜2 段。札の区切りは DESIGN.md の「説明文」の節（「 / 」）
 - 右：ツールの中身が分かる図を、白と半透明の白の線と面だけで描く（画面のスクリーンショットは貼らない）
 - 字体は BIZ UDPゴシック。数字だけの小さなラベルも同じ字体にする
 - 出力はリポジトリのルートの `og.png`（`docs/` を公開するツールは `docs/og.png`）
@@ -106,3 +108,4 @@ render(OUT, NAME, SUBTITLE, CHIPS, figure)
 
 - 見た目（色・字体・配置・文言）を変えたら `screenshots.py` を、ツール名・説明・札を変えたら `make_og.py` を走らせ直す
 - 画像を見て、崩れ・字体の抜け・はみ出しが無いか確かめてからコミットする
+- 撮る画面の形や並びが変わって画像の縦横が変わったら、ファイル名も変える（app-dev-workflow の決まり。GitHub が README の画像をしばらくキャッシュするため）。README の画像のパスも合わせて直す
