@@ -20,7 +20,7 @@ QC Workbench のツール（計算ツール・2 つのドリル）で、push の
 4. 見た目を変えたときは、`docs/screenshots/` と og 画像を撮り直したか（`references/images.md`）。
    あわせて、`tools/qcw_shot.py` と `tools/qcw_og.py` がこのスキルの `assets/` のものと同じかを確かめる：`git diff --no-index --exit-code --ignore-cr-at-eol <このスキルのフォルダ>/assets/qcw_shot.py tools/qcw_shot.py`（`qcw_og.py` も同じ。`docs/` を公開するツールでも置き場所は `tools/`）。違えば `assets/` のものを写す。まだ共通部分を分けていないツールは、`screenshots.py`・`make_og.py` を `references/images.md` の形に書き換える。
 5. 英語版を確かめる（計算ツールとポータル。ドリルは該当なし）。画面の文を変えたときは、`i18n/en.json` に訳を足して `node tools/make-en.js` で作り直したか、`node tests/test.js` の英語版のテストと `node tools/check-en.js` が通るか、`README.en.md` が `README.md` と同じ内容か（`references/english.md`）。
-6. 計算・規格の表・期待値を変えたときは、規格の照合を別のエージェントに任せる。Agent ツール（general-purpose）に `references/standard-checker.md` の本文と対象のリポジトリのパスを渡し、報告の指摘を 1 つずつ確かめて片付ける。
+6. 計算・規格の表・判定の境界・期待値を変えたときは、小さな変更・不具合修正でも、規格の照合を別のエージェントに任せる。Agent ツール（general-purpose）に `references/standard-checker.md` の本文と対象のリポジトリのパスを渡し、報告の指摘を 1 つずつ確かめて片付ける。
 7. 結果を次の表で報告する。✕ が 1 つでもあれば push しない。
 
 | 項目 | 結果（○／✕／該当なし） | 根拠（実行したコマンドと出力の要点） |
