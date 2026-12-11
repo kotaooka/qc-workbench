@@ -17,6 +17,10 @@ description: QC Workbench（kotaooka.github.io/qc-workbench）に載せる Web �
 - **フッター**（4 章）：決まった項目だけを置く。リポジトリへのリンクはフッターの「GitHub」で満たす。画面に版番号は出さない（app-dev-workflow の既定の「バージョン情報とリンク」より優先。版番号はリポジトリの版番号のファイルとリリースで管理する）。新しいリポジトリには `.github/FUNDING.yml` を置く
 - **配置**（5 章）：左上の `QC Workbench › ツール名`（3.1）、本文の最大幅、スマホ幅でも主な結果がスクロールせずに見えること、表示切替
 
+## コードの書き方
+
+コードの中にコメントは書かない（app-dev-workflow と同じ。QC Workbench でも例外を作らない）。共通部分の目印のような注釈も書かず、共通部分はファイルを分けて示す。
+
 ## リポジトリの形
 
 ルートの `index.html` と `js/` をビルドせずに公開する。スクリーンショットは `docs/screenshots/`、開発メモは `docs/development.md`。ページを 1 ファイルにまとめる必要があるもの（Android に同梱するドリル、エンジンを Web Worker に渡す stackup-calc）だけ、`src/` から `tools/build.py` で `docs/index.html` を作って `docs/` を公開する。
@@ -31,7 +35,7 @@ QC Workbench のツール（計算ツール・2 つのドリル）では、push 
 
 ## スクリーンショットと og 画像
 
-`docs/screenshots/` は `tools/screenshots.py`、og 画像は `tools/make_og.py` で作る（手で作らない）。スクリプトの共通部分・用意するもの・撮り直す時機は `references/images.md`。Python は 3.11 以上を使う。
+`docs/screenshots/` は `tools/screenshots.py`、og 画像は `tools/make_og.py` で作る（手で作らない）。共通部分はこのスキルの `assets/qcw_shot.py`・`assets/qcw_og.py` を `tools/` にそのまま写して使う。用意するもの・スクリプトの形・撮り直す時機は `references/images.md`。Python は 3.11 以上を使う。
 
 ## app-dev-workflow の手順の読み替え
 

@@ -1,6 +1,8 @@
 # スクリーンショットと og 画像
 
-計算ツールの README のスクリーンショット（`docs/screenshots/`）と SNS 共有用の og 画像は、どのツールも同じ形のスクリプトで作る。手で作らない。共通部分は各リポジトリに同じものを置く（ツールを単体で配布できるようにするため。DESIGN.md の冒頭と同じ考え）。共通部分を直すときは、このファイルを先に直してから全ツールに反映する。
+計算ツールの README のスクリーンショット（`docs/screenshots/`）と SNS 共有用の og 画像は、どのツールも同じ形のスクリプトで作る。手で作らない。
+
+共通部分はファイルに分け、このスキルの `assets/qcw_shot.py`・`assets/qcw_og.py` を各リポジトリの `tools/` にそのまま写す（ツールを単体で配布できるようにするため。DESIGN.md の冒頭と同じ考え）。コードの中に「ここから共通」のような注釈は書かない（app-dev-workflow と同じく、コードにコメントを書かない）。共通部分を直すときは、`assets/` を先に直してから全ツールに写す。
 
 ## 用意するもの
 
@@ -21,71 +23,43 @@ python tools/screenshots.py FONT_DIR
 - og 画像はこのスクリプトでは作らない（下の `tools/make_og.py`）
 - 英語版（`en/index.html`）も同じ画面を撮り、`en-` を頭に付けて保存する（`en-main.png` など。README.en.md が使う）。字体の確かめ方は下の「字体の確かめ方」
 
-ファイルの先頭は次の共通部分にする。`SITE` だけ、`docs/` を公開するツール（stackup-calc）では `ROOT / 'docs'` にする。
+共通部分は `tools/qcw_shot.py` に置き、`screenshots.py` には撮る画面のことだけを書く。`qcw_shot.py` はこのスキルの `assets/qcw_shot.py` をそのまま写し、リポジトリで書き換えない。`docs/` を公開するツール（stackup-calc）は `serve(ROOT / 'docs')` にする。
+
+`qcw_shot.py` にあるもの：
+
+| 名前 | 中身 |
+|---|---|
+| `ROOT`・`OUT`・`FONT_DIR` | リポジトリのルート、`docs/screenshots/`、引数で渡した字体のフォルダ（無ければ `fonts`） |
+| `serve(site=ROOT)` | 一時的な HTTP サーバーを立て、`http://127.0.0.1:<番号>/` を返す |
+| `route_fonts(page)` | Google Fonts への要求を FONT_DIR の字体で返す。字体のフォルダが無ければ、その旨を出して止まる |
+| `open_page(browser, url, ui_text, num_text='1.33', **ctx)` | `service_workers='block'` の context でページを開き、`route_fonts` と下の「字体の確かめ方」を済ませてから返す。`ctx` は `new_context` に渡す（既定の幅は 1280×900） |
+
+`screenshots.py` の形：
 
 ```python
-import functools, http.server, re, sys, threading
-from pathlib import Path
 from playwright.sync_api import sync_playwright
-
-# ---- ここから QC Workbench の撮影で共通（qc-workbench-new-tool の references/images.md） ----
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT
-OUT = ROOT / 'docs' / 'screenshots'
-FONT_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else 'fonts')
-
-
-class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-
-def serve():
-    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(SITE)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return f'http://127.0.0.1:{srv.server_port}/index.html'
-
+from qcw_shot import OUT, open_page, serve
 
 URL = serve()
 
-
-def font_css():
-    css = ''
-    for pkg, files in [('biz-udpgothic', ['400.css', '700.css']), ('ibm-plex-mono', ['500.css'])]:
-        base = next(FONT_DIR.glob(f'fontsource-{pkg}-*/package'))
-        for f in files:
-            css += re.sub(r'url\(\./files/([^)]+)\)', lambda m: f'url(https://fonts.local/{pkg}/{m.group(1)})', (base / f).read_text(encoding='utf-8'))
-    return css
-
-
-def route_fonts(page):
-    css = font_css()
-    page.route('https://fonts.googleapis.com/**', lambda r: r.fulfill(status=200, content_type='text/css', body=css))
-    def serve_font(r):
-        pkg, name = r.request.url.split('https://fonts.local/')[1].split('/', 1)
-        path = next(FONT_DIR.glob(f'fontsource-{pkg}-*/package/files')) / name
-        r.fulfill(status=200, content_type='font/woff2' if name.endswith('woff2') else 'font/woff', body=path.read_bytes())
-    page.route('https://fonts.local/**', serve_font)
-# ---- ここまで共通 ----
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    pg = open_page(b, URL + 'index.html', '工程能力')
+    pg.screenshot(path=str(OUT / 'main.png'))
+    en = open_page(b, URL + 'en/index.html', 'Capability', viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, color_scheme='dark')
+    en.screenshot(path=str(OUT / 'en-mobile.png'))
+    b.close()
 ```
 
-ページを開くときは `service_workers='block'` の context で `route_fonts(page)` を呼んでから `page.goto(URL)` し、下の「字体の確かめ方」で 2 つの字体が読めたことを確かめてから撮る。
+見本は cpk-calc の `tools/screenshots.py`（共通部分を `qcw_shot.py` に分ける前のものは、撮る画面の部分だけを参考にする）。
 
 ### 字体の確かめ方
 
-`document.fonts.load` で読み込んでから `document.fonts.check` で確かめる。`check` だけにしない。
+`open_page` が、`document.fonts.load` で読み込んでから `document.fonts.check` で確かめる。`check` だけにしない（理由は下の最後の項目）。
 
-```python
-ok = page.evaluate("""async ([ui, num]) => { await document.fonts.ready;
-    await document.fonts.load("15px 'BIZ UDPGothic'", ui);
-    await document.fonts.load("500 15px 'IBM Plex Mono'", num);
-    return [document.fonts.check("15px 'BIZ UDPGothic'", ui), document.fonts.check("500 15px 'IBM Plex Mono'", num)]; }""", [UI_TEXT, NUM_TEXT])
-assert all(ok), f'フォント未読込: {ok}'
-```
-
-- `UI_TEXT` は画面にある見出しなどの文字。日本語ページでは日本語、英語ページでは英語にする（例：`'工程能力'` と `'Capability'`）
-- `NUM_TEXT` は等幅で出す数字（例：`'1.33'`）。最初の画面に数字が無くても、先に読み込むので確かめられる
-- 太字など、ほかの太さも確かめるときは、同じように `load` してから `check` を足す
+- `ui_text` は画面にある見出しなどの文字。日本語ページでは日本語、英語ページでは英語にする（例：`'工程能力'` と `'Capability'`）
+- `num_text` は等幅で出す数字（既定は `'1.33'`）。最初の画面に数字が無くても、先に読み込むので確かめられる
+- 太字など、ほかの太さも確かめるときは、`open_page` の後に同じように `load` してから `check` する
 - `check` は、文字を範囲に含む字体の分割がすべて読み込まれていないと false を返す。BIZ UDPゴシックは分割されていて、半角スペースは英字の分割と和文の分割の 2 つに入っている。英語ページは和文の分割を読まないので、`load` をせずにスペースを含む文字で確かめると、字体が読めていても止まる
 
 ## `tools/make_og.py`
@@ -100,7 +74,33 @@ python tools/make_og.py [TTF のフォルダ]
 - 字体は BIZ UDPゴシック。数字だけの小さなラベルも同じ字体にする
 - 出力はリポジトリのルートの `og.png`（`docs/` を公開するツールは `docs/og.png`）
 
-ファイルは 2 つに分ける。上の「ツールごとに変えるところ」に `OUT`・`NAME`・`SUBTITLE`・`CHIPS`・`FIG_W` と `figure(d, font)` を書き、下の共通部分はそのまま写す。見本は cpk-calc の `tools/make_og.py`。英語版の `og-en.png` は `--en` を付けて作る。「ツールごとに変えるところ」の後に `EN = "--en" in sys.argv` と、英語のときの `OUT = "og-en.png"`・`NAME`・`SUBTITLE`・`CHIPS` を書き、図の中の文字も英語にする（見本は thermal-expansion-calc の `tools/make_og.py`）。英語は長くなるので、名前を 2〜3 行に分けて左の文字と右の図が重ならないようにする。`figure` の中では座標に `K`（2 倍で描いて縮める係数）を掛け、色は `(255, 255, 255, 不透明度)` と `SOFT` だけを使う。
+共通部分は `tools/qcw_og.py` に置き、`make_og.py` にはツールごとに変えるところだけを書く。`qcw_og.py` はこのスキルの `assets/qcw_og.py` をそのまま写し、リポジトリで書き換えない。
+
+`make_og.py` には `NAME`・`SUBTITLE`・`CHIPS`・`FIG_W` と `figure(d, font)` を書き、最後に `render(OUT, NAME, SUBTITLE, CHIPS, figure)` を呼ぶ。`OUT` は `og.png`（`docs/` を公開するツールは `docs/og.png`）。英語版の `og-en.png` は `--en` を付けて作る。`EN` が真のときは、`OUT = 'og-en.png'` と英語の `NAME`・`SUBTITLE`・`CHIPS` にし、図の中の文字も英語にする。英語は長くなるので、名前を 2〜3 行に分けて左の文字と右の図が重ならないようにする。`figure` の中では座標に `K`（2 倍で描いて縮める係数）を掛け、色は `(255, 255, 255, 不透明度)` と `SOFT` だけを使う。
+
+```python
+from qcw_og import EN, K, SOFT, render
+
+FIG_W = 380
+OUT = 'og.png'
+NAME = ['工程能力解析']
+SUBTITLE = ['Excel・CSVの測定データから', '工程能力指数と管理図を計算']
+CHIPS = [['Cp / Cpk / Pp / Ppk', '管理図'], ['F検定 / t検定 / 相関', '必要データ数']]
+if EN:
+    OUT = 'og-en.png'
+    NAME = ['Process', 'Capability', 'Analysis']
+    SUBTITLE = ['Capability indices and control charts', 'from Excel or CSV measurements']
+    CHIPS = [['Cp / Cpk / Pp / Ppk', 'Control charts'], ['F-test / t-test / Correlation', 'Sample size']]
+
+
+def figure(d, font):
+    d.line([(0, 360 * K), (FIG_W * K, 360 * K)], fill=(255, 255, 255, 90), width=2 * K)
+
+
+render(OUT, NAME, SUBTITLE, CHIPS, figure)
+```
+
+見本は cpk-calc の `tools/make_og.py`（共通部分を `qcw_og.py` に分ける前のものは、`figure` と文言の部分だけを参考にする）。
 
 ## 撮り直すとき
 

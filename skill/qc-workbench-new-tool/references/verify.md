@@ -18,6 +18,7 @@ QC Workbench のツール（計算ツール・2 つのドリル）で、push の
    - 計算ツール：計算・表・テストを変えたときは、テストの出力（照合件数・最大の差）と README の「計算の検証」の記載が一致しているか。違えば README を直す
    - ドリル：問題・解答・解説を変えたときは、README に載せている問題数などの記載が実際と合っているか
 4. 見た目を変えたときは、`docs/screenshots/` と og 画像を撮り直したか（`references/images.md`）。
+   あわせて、`tools/qcw_shot.py` と `tools/qcw_og.py` がこのスキルの `assets/` のものと同じかを確かめる：`git diff --no-index --exit-code <このスキルのフォルダ>/assets/qcw_shot.py tools/qcw_shot.py`（`qcw_og.py` も同じ。`docs/` を公開するツールでも置き場所は `tools/`）。違えば `assets/` のものを写す。まだ共通部分を分けていないツールは、`screenshots.py`・`make_og.py` を `references/images.md` の形に書き換える。
 5. 英語版を確かめる（計算ツールとポータル。ドリルは該当なし）。画面の文を変えたときは、`i18n/en.json` に訳を足して `node tools/make-en.js` で作り直したか、`node tests/test.js` の英語版のテストと `node tools/check-en.js` が通るか、`README.en.md` が `README.md` と同じ内容か（`references/english.md`）。
 6. 計算・規格の表・期待値を変えたときは、規格の照合を別のエージェントに任せる。Agent ツール（general-purpose）に `references/standard-checker.md` の本文と対象のリポジトリのパスを渡し、報告の指摘を 1 つずつ確かめて片付ける。
 7. 結果を次の表で報告する。✕ が 1 つでもあれば push しない。
@@ -27,6 +28,6 @@ QC Workbench のツール（計算ツール・2 つのドリル）で、push の
 | CI と同じ検査 | | |
 | sw.js の版・保存するファイル | | |
 | README の記載 | | |
-| スクリーンショットと og 画像 | | |
+| スクリーンショットと og 画像・共通部分 | | |
 | 英語版 | | |
 | 規格の照合 | | |
