@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "qc-workbench-new-tool",
-      "description": "QC Workbench（kotaooka.github.io/qc-workbench）に載せる Web ツールを作る・直すときに使う。進め方は app-dev-workflow に従い、見た目・言葉づかい・README・リポジトリの形は QC Workbench の DESIGN.md にそろえ、作ったツールはポータルに載せる。",
+      "description": "QC Workbench（kotaooka.github.io/qc-workbench）に載せる Web ツール（cpk-calc・msa-calc・stackup-calc などの計算ツール、qc2-drill・gdt-drill）を新しく作る・機能を足す・直す・リリースする・スクリーンショットや og 画像を作り直すときに使う。「品質管理の計算ツールを作りたい」「〇〇-calc を直して」でも使う。進め方は app-dev-workflow に従い、見た目・言葉づかい・README・リポジトリの形は QC Workbench の DESIGN.md にそろえ、作ったツールはポータルに載せる。",
       "source": "./skill/qc-workbench-new-tool",
       "category": "development",
       "homepage": "https://kotaooka.github.io/qc-workbench/",
