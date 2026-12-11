@@ -62,6 +62,8 @@ tools/make_readme.py           README.md と README.en.md のツール表を ind
 .github/workflows/readme.yml   push 時に make_readme.py を実行し、表が変わればコミットする
 googlede6a9549483e5636.html    Search Console の所有権確認ファイル（消さない）
 LICENSE                        MIT ライセンス
+.claude-plugin/marketplace.json  プラグインのマーケットプレイス（qc-workbench-new-tool スキルを配る）
+skill/qc-workbench-new-tool/   ツールを作る・直すときの Claude Code 向けスキル
 ```
 
 ## ツールを追加するとき
@@ -87,6 +89,16 @@ README のツール表は、`main` に push すると GitHub Actions（`.github/
 文字は画像に焼き込んでいるので、表示する側のフォントに左右されない。字体はサイトと同じ BIZ UDPゴシックを使う。Windows に付いている `BIZ-UDGothicR.ttc`・`BIZ-UDGothicB.ttc` か、Google Fonts の `BIZUDPGothic-Regular.ttf`・`-Bold.ttf` を読む（フォルダを省略すると `C:\Windows\Fonts` と `~/.fonts` を探す）。
 
 SNS は一度読んだ画像をしばらく保持するので、差し替え直後に共有すると古い画像が出ることがある。
+
+## ツールを作るためのスキル
+
+QC Workbench のツールを作る・直すときの Claude Code 向けスキル（`qc-workbench-new-tool`）を、このリポジトリから配っている。中身は `skill/qc-workbench-new-tool/` にある。Claude Code 2.1.275 以降なら、次の 1 行で入る。
+
+```
+/plugin install qc-workbench-new-tool --marketplace kotaooka/qc-workbench
+```
+
+claude.ai は、`main` にマージされた版を自動で取り込む。
 
 ## ライセンス
 
