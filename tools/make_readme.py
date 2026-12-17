@@ -7,6 +7,7 @@ PAGES = [
     (ROOT / 'en' / 'index.html', ROOT / 'README.en.md', '| Group | Tool | Web app | Repository |', {'drill'}),
 ]
 START, END = '<!-- tools:start -->', '<!-- tools:end -->'
+BADGE = re.compile(r'badge/tools-[^"?]*?-([0-9a-f]{6})\?style=flat" alt="tools [^"]*"')
 
 
 def objects(text):
@@ -71,21 +72,30 @@ def table(groups, tools, head, skip, english):
     return '\n'.join(rows)
 
 
+def badge(readme, tools):
+    """計算ツールと問題集の数のバッジを書き換える（バッジの無い README はそのまま）"""
+    drills = sum(t['section'] == 'drill' for t in tools)
+    count = f'{len(tools) - drills} + {drills} drills'
+    url = count.replace(' ', '%20')
+    return BADGE.sub(lambda m: f'badge/tools-{url}-{m.group(1)}?style=flat" alt="tools {count}"', readme)
+
+
 def update(index, readme_path, head_row, skip, check):
     name = readme_path.name
     readme = readme_path.read_text(encoding='utf-8')
     if readme.count(START) != 1 or readme.count(END) != 1:
         sys.exit(f'{name} に {START} と {END} を1つずつ置いてください')
-    head, rest = readme.split(START)
+    groups, tools = load(index)
+    head, rest = badge(readme, tools).split(START)
     _, tail = rest.split(END)
-    new = f'{head}{START}\n{table(*load(index), head_row, skip, bool(skip))}\n{END}{tail}'
+    new = f'{head}{START}\n{table(groups, tools, head_row, skip, bool(skip))}\n{END}{tail}'
     if new == readme:
-        print(f'{name} のツール表は最新です')
+        print(f'{name} のツール表とバッジは最新です')
         return
     if check:
-        sys.exit(f'{name} のツール表が {index.relative_to(ROOT).as_posix()} とずれています。python tools/make_readme.py を実行してください')
+        sys.exit(f'{name} のツール表かバッジが {index.relative_to(ROOT).as_posix()} とずれています。python tools/make_readme.py を実行してください')
     readme_path.write_text(new, encoding='utf-8', newline='\n')
-    print(f'{name} のツール表を作り直しました')
+    print(f'{name} のツール表とバッジを作り直しました')
 
 
 def main():

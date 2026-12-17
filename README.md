@@ -12,7 +12,7 @@
 </p>
 
 <p>
-<img src="https://img.shields.io/badge/tools-12%20+%202%20drills-1d5c96?style=flat" alt="tools 12 + 2 drills">
+<img src="https://img.shields.io/badge/tools-16%20+%202%20drills-1d5c96?style=flat" alt="tools 16 + 2 drills">
 <img src="https://img.shields.io/badge/GitHub%20Pages-live-1d5c96?style=flat" alt="GitHub Pages live">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/kotaooka/qc-workbench?style=flat&color=1d5c96" alt="License"></a>
 </p>
